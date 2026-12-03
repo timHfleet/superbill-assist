@@ -39,6 +39,16 @@ and `SUPERBILL_ALLOW_REGISTRATION=0` once your team's accounts exist. Settings a
 of `serve.py`. Security protections and the HIPAA checklist are in
 [SECURITY.md](SECURITY.md).
 
+## Deploy on Render
+
+`render.yaml` is a Render Blueprint for the full Flask app (sign-in, workbench and API), on the free plan:
+in Render, choose **New > Blueprint** and pick this repo. It turns on HTTPS enforcement, trusts Render's
+proxy, and generates the session secret.
+
+The free plan's disk is temporary, so the SQLite database (accounts and audit log) starts empty after
+each deploy or restart, and the app sleeps after 15 idle minutes (the first visit then takes up to a
+minute). For accounts that last, add a Render disk and point `SUPERBILL_DB` at it, or move to Postgres.
+
 ## Test it
 
 ```powershell

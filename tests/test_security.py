@@ -106,3 +106,49 @@ def test_rate_limiter_memory_is_bounded():
     for i in range(1000):
         rl.check(f"client-{i}")
     assert len(rl._hits) <= 100
+
+
+def test_production_server_behind_a_proxy(tmp_path):
+    """serve.py as Render runs it: the proxy's HTTPS header must reach the app, or HTTPS redirects loop."""
+    import os
+    import socket
+    import subprocess
+    import sys
+    import time
+    import urllib.error
+    import urllib.request
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    env = dict(os.environ, PORT=str(port), SUPERBILL_HOST="127.0.0.1", SUPERBILL_FORCE_HTTPS="1",
+               SUPERBILL_PROXY_COUNT="1", SUPERBILL_SECRET_KEY="test-only", SUPERBILL_DB=str(tmp_path / "p.db"))
+    proc = subprocess.Popen([sys.executable, str(root / "serve.py")], cwd=root, env=env,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+
+    def get(headers):
+        try:
+            return opener.open(urllib.request.Request(f"http://127.0.0.1:{port}/login", headers=headers), timeout=5)
+        except urllib.error.HTTPError as e:
+            return e
+    try:
+        for _ in range(50):
+            try:
+                socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
+                break
+            except OSError:
+                time.sleep(0.1)
+        assert get({}).status == 308                                       # plain HTTP is sent to HTTPS
+        r = get({"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.7"})
+        assert r.status == 200                                             # HTTPS via the proxy is served
+        assert r.headers["Set-Cookie"].startswith("__Host-superbill=") and "Secure" in r.headers["Set-Cookie"]
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)

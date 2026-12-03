@@ -1,0 +1,25 @@
+# One-click deploy on Render (free plan): New > Blueprint > pick this repo.
+# Runs the Flask app (website, sign-in, workbench, API) with Waitress behind Render's HTTPS.
+services:
+  - type: web
+    name: superbill-assist
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python serve.py
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SUPERBILL_HOST
+        value: 0.0.0.0
+      - key: SUPERBILL_FORCE_HTTPS          # redirect to HTTPS, HSTS, secure cookies
+        value: "1"
+      - key: SUPERBILL_PROXY_COUNT          # Render's load balancer sits in front
+        value: "1"
+      - key: SUPERBILL_SECRET_KEY           # signs session cookies; Render generates it once
+        generateValue: true
+# Note: the free plan's disk is temporary, so the SQLite database (accounts and audit log)
+# starts empty after each deploy or restart. For accounts that last, add a Render disk
+# (paid) and set SUPERBILL_DB to a path on it, or move to Render Postgres.
