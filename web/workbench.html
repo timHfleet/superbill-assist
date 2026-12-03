@@ -55,12 +55,13 @@ mark{background:#ffe27a;border-radius:3px;padding:0 2px}
     <div class="card">
       <div class="em"><b id="em">—</b><span id="basis" class="muted"></span></div>
       <div class="mdm" id="mdm"></div>
-      <div class="status"><span id="ready" class="pill"></span><button class="btn p" id="sb" type="button">Download superbill</button><span id="sbStatus" class="muted"></span></div>
+      <div class="status"><span id="ready" class="pill"></span><button class="btn p" id="sb" type="button">Download superbill PDF</button><span id="sbStatus" class="muted"></span></div>
     </div>
     <div class="card" style="margin-top:16px"><h2>Documentation alerts</h2><div id="alerts"></div></div>
     <div class="card" style="margin-top:16px"><h2>Suggested codes</h2><table><tbody id="codes"></tbody></table></div>
   </section>
 </main>
+<script src="static/superbill-pdf.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -97,11 +98,16 @@ mark{background:#ffe27a;border-radius:3px;padding:0 2px}
   });
   $('sb').addEventListener('click', async () => {
     if (!$('note').value.trim()) return;
-    const v = visits.find(x => x.id === current), label = v ? `${v.time} ${v.title}` : 'Visit';
+    const v = visits.find(x => x.id === current);
+    const label = v ? `${v.time} ${v.title}` : 'Visit';
     try {
-      const blob = await (await post('/api/superbill', {note:$('note').value, label})).blob();
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'superbill.txt'; a.click(); URL.revokeObjectURL(a.href);
-      $('sbStatus').textContent = last && !last.ready_for_coder ? 'Downloaded, marked not ready.' : 'Downloaded.';
+      // The PDF is drawn in this browser (static/superbill-pdf.js), from a fresh analysis of the note as it is now.
+      const analysis = await (await post('/api/analyze', {note:$('note').value})).json();
+      const pdf = window.superbillPdf({analysis, visit:{label, patient: v ? v.patient : '', setting: v ? v.setting : ''}});
+      const name = 'superbill-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pdf], {type:'application/pdf'})); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      $('sbStatus').textContent = analysis.ready_for_coder ? `Downloaded ${name}.` : `Downloaded ${name}, marked not ready.`;
     } catch (e) { $('sbStatus').textContent = e.message; }
   });
   function pick(id){ current = id; const v = visits.find(x => x.id === id); $('note').value = v.note; document.querySelectorAll('#visits button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === id)); run(); }

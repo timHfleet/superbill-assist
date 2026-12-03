@@ -75,7 +75,8 @@ def build() -> None:
     shutil.copytree(WEB / "static" / "fonts", DOCS / "static" / "fonts")
     write(DOCS / "static" / "fonts.css",
           (WEB / "static" / "fonts.css").read_text(encoding="utf-8").replace("url(/static/fonts/", "url(fonts/"))
-    write(DOCS / "static" / "engine.js", (WEB / "static" / "engine.js").read_text(encoding="utf-8"))
+    for js in ["engine.js", "superbill-pdf.js"]:
+        write(DOCS / "static" / js, (WEB / "static" / js).read_text(encoding="utf-8"))
     shutil.copytree(WEB / "video-assets", DOCS / "video-assets")
 
     links = {APP_ARTIFACT: "demo.html", VIDEO_ARTIFACT: "video.html"}

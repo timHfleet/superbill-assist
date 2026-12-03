@@ -100,7 +100,7 @@ def page(name: str, title: str) -> str:
     body = _GOOGLE_FONTS.sub("", body)
     body = re.sub(r"<title>.*?</title>\s*|<meta name=\"claude:[^>]*>\s*", "", body, flags=re.S)
     nonce = g.csp_nonce
-    body = body.replace("<script>", f'<script nonce="{nonce}">').replace("<style>", f'<style nonce="{nonce}">')
+    body = body.replace("<script>", f'<script nonce="{nonce}">').replace("<script src=", f'<script nonce="{nonce}" src=').replace("<style>", f'<style nonce="{nonce}">')
     user = g.get("user")
     if user:
         body = body.replace('aria-current="page">Coding workbench</a></header>',

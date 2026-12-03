@@ -6,7 +6,7 @@ length, a vague word like "uncontrolled") while the provider can still answer in
 **Live site:** https://timhfleet.github.io/superbill-assist/
 
 - [Website](https://timhfleet.github.io/superbill-assist/): the problem, how it works, privacy and security, and a denial-cost calculator
-- [Coding demo](https://timhfleet.github.io/superbill-assist/demo.html): pick a visit, see the codes and gaps, answer the provider query
+- [Coding demo](https://timhfleet.github.io/superbill-assist/demo.html): pick a visit, see the codes and gaps, answer the provider query, download the superbill PDF
 - [Demo video](https://timhfleet.github.io/superbill-assist/video.html): a 100-second walkthrough narrated by Bill, an AI presenter
 
 Prototype on invented sample visits, with no real patient data. Suggestions only: a certified coder
@@ -47,7 +47,8 @@ python -m pytest -q
 
 `tests/test_engine.py` checks the Python engine against reference outputs from the original
 JavaScript engine (`tests/js_reference.json`), on all sample notes and after each provider answer.
-`tests/test_static_site.py` checks that the browser engine used by the live site gives identical
+`tests/test_pdf.py` builds a superbill PDF for every sample visit and checks the file structure, codes and
+ready status (needs Node.js). `tests/test_static_site.py` checks that the browser engine used by the live site gives identical
 results to Python (needs Node.js), and that every page's security policy matches its content.
 Run `pip-audit -r requirements.txt` to scan dependencies for known vulnerabilities.
 
@@ -61,7 +62,8 @@ python scripts/build_pages.py
 ```
 
 The demo page runs the coding engine (`web/static/engine.js`) in the visitor's browser, so notes
-never leave their device. Each page carries a strict Content Security Policy with a hash for every
+never leave their device. The superbill PDF is drawn in the browser too (`web/static/superbill-pdf.js`,
+no libraries), in both the demo and the Flask workbench. Each page carries a strict Content Security Policy with a hash for every
 inline script and style.
 
 ## What's inside
@@ -74,7 +76,7 @@ inline script and style.
 | `superbill/data/sample_visits.json` | Five invented visits: sore throat, ankle injury, hand laceration, diabetes, back pain |
 | `app.py` | Flask app: website at `/`, `/register`, `/login`, `/account`, workbench at `/app`, video at `/video`, API under `/api/` |
 | `serve.py` | Production server (Waitress) |
-| `web/` | Source for the website, workbench, video, browser engine and fonts |
+| `web/` | Source for the website, workbench, video, browser engine, PDF superbill and fonts |
 | `docs/` | The built static site for GitHub Pages |
 | `scripts/build_pages.py` | Builds `docs/` from `web/` |
 
