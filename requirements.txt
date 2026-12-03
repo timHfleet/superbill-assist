@@ -1,0 +1,6 @@
+flask>=3.0
+waitress>=3.0
+
+# development
+pytest>=8.0
+pip-audit>=2.7

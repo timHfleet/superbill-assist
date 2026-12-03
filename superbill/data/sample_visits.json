@@ -1,0 +1,187 @@
+{
+ "notes": {
+  "dm": "Established patient, 58 y/o, here for follow-up of type 2 diabetes and hypertension.\nReports home sugars running 180-220. A1c today in office 8.9%, up from 7.6% in spring. Diabetes poorly controlled with hyperglycemia.\nBP 146/92, hypertension not at goal.\nCurrent meds: metformin 1000 mg BID, lisinopril 10 mg daily.\nBMI 32.4. Obesity discussed, diet and walking plan reviewed.\nPlan: start insulin glargine 10 units nightly. Increase lisinopril to 20 mg daily.\nBMP and lipid panel ordered, labs drawn today by venipuncture.\nFollow up in 3 months.",
+  "strep": "New patient, 24 y/o, 3 days of sore throat and fever to 101.2. No cough.\nExam: tonsillar exudate, tender anterior nodes.\nRapid strep performed in office: positive.\nAssessment: strep pharyngitis.\nPrescribed amoxicillin 500 mg BID x 10 days. Return if not improving in 48 hours.",
+  "back": "Established patient, 45 y/o, low back pain for 2 weeks after lifting boxes. Pain with sciatica down the leg.\nAlso has type 2 diabetes, uncontrolled per patient.\nContinue metformin 500 mg BID.\nRecommend ibuprofen OTC, heat, and PT referral.\nTotal time spent on the date of the encounter: 25 minutes.",
+  "ankle": "New patient, 31 y/o, rolled right ankle playing basketball today.\nExam: swelling and tenderness over the lateral malleolus. Able to bear weight with pain.\nX-ray of right ankle, 3 views, done in office: no fracture.\nAssessment: right ankle sprain.\nPlan: rest, ice, ACE wrap, elevation. Ibuprofen OTC as needed. Follow up if not improving in 1 week.",
+  "lac": "Established patient, 27 y/o, cut right hand on a kitchen knife 1 hour ago.\nExam: laceration on the palm of the right hand, no foreign body, tendons intact, sensation normal.\nWound irrigated and closed with simple repair, 4 sutures.\nLast tetanus shot over 10 years ago. Tdap given today.\nAssessment: laceration of right hand.\nPlan: keep dry 24 hours, suture removal in 10 days."
+ },
+ "visits": {
+  "strep": {
+   "niche": "uc",
+   "time": "8:40",
+   "pt": "A.L., 24",
+   "ttl": "Sore throat",
+   "lines": [
+    [
+     "dr",
+     "Hi, I'm Dr. Patel. Welcome, this is your first visit with us. What brings you in?"
+    ],
+    [
+     "pt",
+     "My throat has been killing me for three days, and I had a fever of 101.2 last night."
+    ],
+    [
+     "dr",
+     "Any cough?"
+    ],
+    [
+     "pt",
+     "No, no cough."
+    ],
+    [
+     "dr",
+     "I see white patches on your tonsils, and the nodes in your neck are tender. Let's do a rapid strep in the office."
+    ],
+    [
+     "dr",
+     "Your rapid strep came back positive, so this is strep pharyngitis."
+    ],
+    [
+     "dr",
+     "I'm prescribing amoxicillin 500 milligrams twice a day for 10 days. Come back if you're not better in 48 hours."
+    ]
+   ]
+  },
+  "ankle": {
+   "niche": "uc",
+   "time": "9:25",
+   "pt": "D.K., 31",
+   "ttl": "Ankle injury",
+   "lines": [
+    [
+     "dr",
+     "Welcome in. What happened?"
+    ],
+    [
+     "pt",
+     "I rolled my right ankle playing basketball this morning. It swelled up right away."
+    ],
+    [
+     "dr",
+     "There's swelling and tenderness over the outside of the ankle bone. You can bear weight, but it hurts."
+    ],
+    [
+     "dr",
+     "Let's get an x-ray of the right ankle, three views, here in the office."
+    ],
+    [
+     "dr",
+     "Good news: no fracture. This is a right ankle sprain."
+    ],
+    [
+     "dr",
+     "Rest, ice, an ACE wrap and elevation. Ibuprofen over the counter as needed. Come back if it's not better in a week."
+    ]
+   ]
+  },
+  "lac": {
+   "niche": "uc",
+   "time": "10:10",
+   "pt": "S.R., 27",
+   "ttl": "Hand laceration",
+   "lines": [
+    [
+     "pt",
+     "I cut my hand on a kitchen knife about an hour ago."
+    ],
+    [
+     "dr",
+     "Let's take a look. It's a cut across the palm of your right hand. Nothing stuck in it, tendons work, and feeling is normal."
+    ],
+    [
+     "dr",
+     "I'll clean it out and close it with a simple repair. That'll be four stitches."
+    ],
+    [
+     "pt",
+     "I don't think I've had a tetanus shot in over ten years."
+    ],
+    [
+     "dr",
+     "Then we'll give you a Tdap today."
+    ],
+    [
+     "dr",
+     "Keep it dry for 24 hours, and we'll take the stitches out in 10 days."
+    ]
+   ]
+  },
+  "dm": {
+   "niche": "pc",
+   "time": "8:30",
+   "pt": "R.M., 58",
+   "ttl": "Diabetes follow-up",
+   "lines": [
+    [
+     "dr",
+     "Hi, good to see you again. We're here to follow up on your diabetes and blood pressure. How have your sugars been?"
+    ],
+    [
+     "pt",
+     "Not great. My home readings have been running 180 to 220 most mornings."
+    ],
+    [
+     "dr",
+     "I ran your A1c today in office and it's 8.9%, up from 7.6% in the spring. So your diabetes is poorly controlled with hyperglycemia right now."
+    ],
+    [
+     "pt",
+     "I've been taking the metformin, 1000 milligrams twice a day."
+    ],
+    [
+     "dr",
+     "Your blood pressure today is 146 over 92, so your hypertension is not at goal on lisinopril 10 milligrams."
+    ],
+    [
+     "dr",
+     "Your BMI is 32.4, which is in the obesity range. Let's keep working on the diet and walking plan."
+    ],
+    [
+     "dr",
+     "We'll start insulin glargine, 10 units every night, and increase your lisinopril to 20 milligrams daily."
+    ],
+    [
+     "dr",
+     "I'm also ordering a BMP and a lipid panel. We'll draw those labs today."
+    ],
+    [
+     "dr",
+     "Let's see you again in three months."
+    ]
+   ]
+  },
+  "back": {
+   "niche": "pc",
+   "time": "9:15",
+   "pt": "J.T., 45",
+   "ttl": "Back pain",
+   "lines": [
+    [
+     "dr",
+     "What's going on with your back?"
+    ],
+    [
+     "pt",
+     "I hurt my lower back lifting boxes about two weeks ago, and now the pain shoots down my leg."
+    ],
+    [
+     "dr",
+     "That sounds like sciatica along with the low back pain. How's the diabetes going?"
+    ],
+    [
+     "pt",
+     "Honestly, it's pretty uncontrolled. I'm still on the metformin, 500 twice a day."
+    ],
+    [
+     "dr",
+     "Let's continue the metformin. For your back, take ibuprofen over the counter, use heat, and I'll send a PT referral."
+    ],
+    [
+     "dr",
+     "I spent 25 minutes total on your visit today."
+    ]
+   ]
+  }
+ }
+}

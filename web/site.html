@@ -1,0 +1,402 @@
+<title>Superbill Assist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing page, confident and clinical
+   IDEA a superbill: the clinic's own billing form, with a flagged gap that gets fixed
+   PICTURE the live app screen in the hero, its missing-length flag resolving to a ready claim
+   COLOUR deep clinic green field, white paper, mint support, orange for the gap that costs money
+   TYPE Instrument Sans display + IBM Plex Sans text, Plex Mono for codes
+   LAYOUT laptop: green hero, title left, app screen right; phone: title, screen, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201c,#e8f1ee);--muted:light-dark(#4c5f5a,#a5b8b2);--line:light-dark(#d9e3e0,#24332f);--card:light-dark(#ffffff,#13201d);--tint:light-dark(#eef6f3,#10201c);--deep:#0a3d34;--green:#0d6656;--mint:#7fe0c4;--warn:light-dark(#b4500a,#ff9f5a);--warnSoft:light-dark(#fdeedd,#3a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px);max-width:20ch}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+.lede{font-size:18px;color:var(--muted);max-width:60ch;margin-top:14px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn.p{background:var(--mint);color:#06281f}
+.btn.g{border-color:rgba(255,255,255,.45);color:#fff}
+.btn.d{background:var(--green);color:#fff}
+/* nav + hero */
+.hero{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1200px;margin:0 auto 48px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Instrument Sans",sans-serif;text-decoration:none;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--mint);display:grid;place-items:center;color:#06281f;font-style:normal;font-size:16px}
+nav a.l{color:#cfe9e1;text-decoration:none;font-weight:500}
+nav a.l:hover{color:#fff}
+.hgrid{display:grid;gap:48px;align-items:center;max-width:1200px;margin:0 auto}
+@media(min-width:960px){.hgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(40px,6vw,72px);max-width:13ch}
+.hero .lede{color:#cfe9e1}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#a9d6c8;font-size:15px}
+.proof span::before{content:"✓ ";color:var(--mint);font-weight:700}
+/* app screen */
+.screen{background:#fff;color:#10201c;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#e9f1ee;border-bottom:1px solid #d5dfdb;font-size:13px;color:#586a65}
+.bar b{width:10px;height:10px;border-radius:50%;background:#c6d3cf}
+.bar em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:6px;color:#a4500c;font-weight:600}
+.bar em::before{content:"";width:8px;height:8px;border-radius:50%;background:#a4500c;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sg>div{padding:16px 18px}
+.sg>div+div{border-left:1px solid #e2eae7}
+.lab{font-size:12px;font-weight:600;color:#586a65;margin-bottom:10px}
+.tr p{font-size:13.5px;margin-bottom:8px;line-height:1.45}
+.tr p b{display:block;font:600 11px "IBM Plex Mono",monospace;color:#0d6656}
+.tr p.pt b{color:#586a65}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid #eef3f1;font-size:13px;line-height:1.35}
+.code .mono{font-weight:600;white-space:nowrap}
+.flag{margin:12px 18px 18px;border-radius:12px;padding:14px 16px;background:#fbeedd;border:2px solid #a4500c;transition:background .4s,border-color .4s}
+.flag strong{color:#a4500c;display:block;transition:color .4s}
+.flag p{font-size:13.5px;margin-top:4px}
+.flag.ok{background:#dcefe9;border-color:#0d6656}
+.flag.ok strong{color:#0d6656}
+#c3 .mono{transition:color .4s}
+.screen.fixed #c3 .mono{color:#0d6656}
+/* problem */
+.gaps{display:grid;gap:16px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.gap{position:relative;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);overflow:hidden}
+.gap p{color:var(--muted);margin-top:8px}
+.stamp{position:absolute;right:18px;bottom:16px;transform:rotate(-10deg);border:3px solid var(--warn);color:var(--warn);font:700 18px "IBM Plex Mono",monospace;padding:2px 10px;border-radius:8px}
+.gap .fix{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink);padding-right:110px}
+.stats{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.stat{border-radius:16px;padding:22px 24px;background:var(--tint)}
+.stat b{display:block;font:700 clamp(36px,4vw,48px)/1 "Instrument Sans",sans-serif;color:var(--green);margin-bottom:8px}
+:root[data-theme=dark] .stat b{color:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--mint)}}
+.src{font-size:13px;color:var(--muted);margin-top:12px}
+/* how */
+.how{background:var(--tint)}
+.steps{display:grid;gap:20px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.step svg{width:100%;height:120px;display:block;border-radius:10px;background:var(--tint)}
+.step .n{font:600 13px "IBM Plex Mono",monospace;color:var(--green)}
+:root[data-theme=dark] .step .n{color:var(--mint)}
+.step p{color:var(--muted);font-size:15px}
+/* features */
+.feat{display:grid;gap:40px;align-items:start}
+@media(min-width:900px){.feat{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.flist{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border-top:1px solid var(--line)}
+.flist div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.flist p{color:var(--muted);font-size:15px;margin-top:6px}
+/* calculator */
+.calc{background:var(--deep);color:#fff}
+.cg{display:grid;gap:36px;margin-top:32px;align-items:start}
+@media(min-width:900px){.cg{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.ctl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ctl label{display:grid;gap:6px;font-size:15px;color:#cfe9e1}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font:600 15px "IBM Plex Mono",monospace;color:#fff;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--mint);height:28px}
+.res{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:26px}
+.res .big{font:700 clamp(44px,6vw,68px)/1 "Instrument Sans",sans-serif;color:var(--mint);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:#cfe9e1}
+.res .row b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px 0 6px}
+.meter i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.calc .src{color:#a9d6c8}
+/* privacy */
+.priv{background:var(--tint)}
+.pg{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.pg{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.shield{max-width:340px;margin:0 auto;width:100%}
+.shield svg{width:100%;height:auto;display:block}
+.plist{display:grid;gap:0 28px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line)}
+.plist div{padding:16px 0;border-bottom:1px solid var(--line)}
+.plist h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.plist h3::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
+.plist p{color:var(--muted);font-size:15px;margin-top:4px}
+.note{margin-top:22px;padding:16px 18px;border-left:4px solid var(--green);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
+@media(max-width:899px){.shield{max-width:220px}}
+/* security */
+.sec{background:var(--bg)}
+.sg2{display:grid;gap:20px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.scol{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--card)}
+.scol:first-child{border-top:6px solid var(--green)}
+.scol:last-child{border-top:6px solid var(--warn)}
+.tick{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.tick li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;color:var(--muted);font-size:15px}
+.tick li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+.scol:last-child .tick li::before{content:"→";background:var(--warn)}
+.tick b{color:var(--ink)}
+/* faq, builder */
+.two{display:grid;gap:40px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chk{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.chk li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.chk li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
+details p{color:var(--muted);margin-top:8px}
+.builder{display:grid;gap:28px;align-items:center;background:var(--tint);border-radius:24px;padding:clamp(24px,4vw,48px)}
+@media(min-width:900px){.builder{grid-template-columns:auto minmax(0,1fr) auto}}
+.builder .yrs{font:700 clamp(72px,10vw,120px)/.9 "Instrument Sans",sans-serif;color:var(--green)}
+:root[data-theme=dark] .builder .yrs{color:var(--mint)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px}
+.end{background:var(--deep);color:#fff;text-align:left}
+.end .lede{color:#cfe9e1}
+footer{border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px;color:#a9d6c8;font-size:14px}
+footer a{color:#fff}
+@media(max-width:600px){nav a.l{display:none}.sg{grid-template-columns:minmax(0,1fr)}.sg>div+div{border-left:0;border-top:1px solid #e2eae7}.gap .fix{padding-right:0;padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero band">
+  <nav>
+    <a class="logo" href="#top" id="top"><i>✓</i>Superbill Assist</a>
+    <a class="l" href="#problem">Problem</a><a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy &amp; security</a><a class="l" href="#roi">Cost calculator</a><a class="l" href="#faq">FAQ</a>
+    <a class="btn p" href="https://claude.ai/artifact/GMhBwbW3qQs7LUQJAbtRJQ">Try the app</a>
+  </nav>
+  <div class="hgrid">
+    <div>
+      <h1>Fix the claim before the patient leaves.</h1>
+      <p class="lede">Superbill Assist listens to the visit, drafts the note and codes, and flags the documentation gaps that get claims denied, while the provider can still answer in seconds.</p>
+      <div class="ctas">
+        <a class="btn p" href="https://claude.ai/artifact/GMhBwbW3qQs7LUQJAbtRJQ">Open the live demo</a>
+        <a class="btn g" href="https://claude.ai/artifact/DE8Dqd1MfGxnPP11XXfXXX">▶ Watch Bill's 100-second walkthrough</a>
+      </div>
+      <div class="proof"><span>Urgent care and primary care</span><span>ICD-10-CM and CPT</span><span>Privacy and security by design</span><span>A certified coder signs off</span></div>
+    </div>
+    <div class="screen" id="screen" aria-label="Superbill Assist screen showing a visit with one documentation gap">
+      <div class="bar"><b></b><b></b><b></b>&nbsp;10:10 · Hand laceration · S.R., 27<em id="live">Listening</em></div>
+      <div class="sg">
+        <div class="tr">
+          <div class="lab">Transcript</div>
+          <p class="pt"><b>PATIENT</b>I cut my hand on a kitchen knife about an hour ago.</p>
+          <p><b>DOCTOR</b>It's across the palm of your right hand. Tendons work, feeling is normal.</p>
+          <p><b>DOCTOR</b>I'll close it with a simple repair. Four stitches.</p>
+          <p><b>DOCTOR</b>And we'll give you a Tdap today.</p>
+        </div>
+        <div>
+          <div class="lab">Suggested codes</div>
+          <div class="code"><span class="mono">99212</span><span>Office visit, established</span></div>
+          <div class="code"><span class="mono">S61.411A</span><span>Laceration, right hand</span></div>
+          <div class="code" id="c3"><span class="mono" id="c3c">1200-</span><span id="c3d">Simple repair, length missing</span></div>
+          <div class="code"><span class="mono">90715</span><span>Tdap vaccine</span></div>
+          <div class="code"><span class="mono">90471</span><span>Immunization admin</span></div>
+        </div>
+      </div>
+      <div class="flag" id="flag"><strong id="ft">⚠ Laceration length is missing</strong><p id="fp">Query sent: "Please add the total length repaired, in centimeters."</p></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="problem">
+  <div class="in">
+    <h2>Small documentation gaps turn into denied claims.</h2>
+    <p class="lede">Billing usually finds the gap weeks later. By then the provider has seen hundreds of patients, and the fix takes a query, a reply, an addendum and a resubmission.</p>
+    <div class="gaps">
+      <div class="gap"><h3>Sciatica, no side</h3><p>Left leg or right? The code needs laterality, and the note doesn't say.</p><div class="fix">Caught live: "Which leg?" → M54.42</div><span class="stamp">DENIED</span></div>
+      <div class="gap"><h3>Laceration, no length</h3><p>Repair codes are billed by total length in centimeters. No length, no payment.</p><div class="fix">Caught live: "2.0 cm" → 12001</div><span class="stamp">DENIED</span></div>
+      <div class="gap"><h3>"Uncontrolled" diabetes</h3><p>Ambiguous under coding rules. Hyperglycemia or hypoglycemia has to be stated.</p><div class="fix">Caught live: "High sugars" → E11.65</div><span class="stamp">DENIED</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>About 1 in 10</b>claims is denied on first submission.</div>
+      <div class="stat"><b>Most</b>denials are avoidable with complete documentation up front.</div>
+      <div class="stat"><b>Weeks</b>can pass between the visit and the denial, when memory of the visit has faded.</div>
+    </div>
+    <p class="src">Denial rates are industry estimates, such as the Change Healthcare Denials Index, and vary by payer and specialty.</p>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="in">
+    <h2>Four steps, all during the visit.</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#0d6656"><rect x="96" y="22" width="48" height="60" rx="24"/><rect x="116" y="82" width="8" height="18"/><rect x="96" y="98" width="48" height="6" rx="3"/></g><g fill="#a4500c" opacity=".8"><rect x="34" y="50" width="6" height="20" rx="3"/><rect x="46" y="40" width="6" height="40" rx="3"/><rect x="58" y="52" width="6" height="16" rx="3"/><rect x="176" y="44" width="6" height="32" rx="3"/><rect x="188" y="54" width="6" height="12" rx="3"/><rect x="200" y="38" width="6" height="44" rx="3"/></g></svg><span class="n">Step 1</span><h3>Listens</h3><p>Ambient dictation transcribes the provider and patient, labelled by speaker.</p></div>
+      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="40" y="14" width="160" height="92" rx="8" fill="#fff" stroke="#c9d6d2" stroke-width="2"/><g fill="#c9d6d2"><rect x="56" y="30" width="90" height="7" rx="3"/><rect x="56" y="46" width="120" height="7" rx="3"/><rect x="56" y="62" width="104" height="7" rx="3"/></g><g fill="#0d6656"><rect x="56" y="80" width="46" height="14" rx="7"/><rect x="108" y="80" width="38" height="14" rx="7"/><rect x="152" y="80" width="32" height="14" rx="7"/></g></svg><span class="n">Step 2</span><h3>Drafts note and codes</h3><p>A structured note, E/M level, ICD-10 and CPT codes, each linked to the sentence that supports it.</p></div>
+      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="40" y="24" width="160" height="72" rx="10" fill="#fbeedd" stroke="#a4500c" stroke-width="3"/><path d="M78 74 L92 46 L106 74Z" fill="#a4500c"/><rect x="91" y="54" width="2.5" height="10" fill="#fff"/><rect x="91" y="67" width="2.5" height="3" fill="#fff"/><g fill="#a4500c" opacity=".55"><rect x="118" y="48" width="64" height="7" rx="3"/><rect x="118" y="63" width="48" height="7" rx="3"/></g></svg><span class="n">Step 3</span><h3>Flags the gap</h3><p>Missing side, length, specificity or a conflicting word. It drafts a one-line query for the provider.</p></div>
+      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><circle cx="120" cy="60" r="38" fill="none" stroke="#dcefe9" stroke-width="10"/><circle cx="120" cy="60" r="38" fill="none" stroke="#0d6656" stroke-width="10" stroke-dasharray="229 239" transform="rotate(-90 120 60)" stroke-linecap="round"/><path d="M104 60 l11 11 l21 -22" fill="none" stroke="#0d6656" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">Step 4</span><h3>Fixed and sent</h3><p>The provider answers, the note and codes update, and the visit goes to the coder ready to bill.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in feat">
+    <div><h2>Built for the people who touch the claim.</h2><p class="lede">Providers answer one question instead of five. Coders get evidence with every code. Billing stops chasing.</p></div>
+    <div class="flist">
+      <div><h3>Provider queries</h3><p>Plain, non-leading questions drafted for each gap, answered in one tap.</p></div>
+      <div><h3>Evidence for every code</h3><p>Click a code to see the transcript line behind it.</p></div>
+      <div><h3>Clinic day view</h3><p>Every visit's status at a glance. Nothing goes to the coder with open gaps.</p></div>
+      <div><h3>Superbill PDF</h3><p>A clean superbill with codes, modifiers and units, ready to hand off.</p></div>
+      <div><h3>E/M by MDM or time</h3><p>Levels follow the 2021 office visit rules, with the reasoning shown.</p></div>
+      <div><h3>Coder in control</h3><p>Suggestions only. A certified coder reviews and signs off on every claim.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band calc" id="roi">
+  <div class="in">
+    <h2>What are documentation denials costing your clinic?</h2>
+    <p class="lede" style="color:#cfe9e1">Move the sliders to match your clinic. The estimate counts only the rework cost of denials caused by documentation, not lost revenue.</p>
+    <div class="cg">
+      <div class="ctl">
+        <label for="pr"><span>Providers <output id="o_pr"></output></span><input type="range" id="pr" min="1" max="40" value="6"></label>
+        <label for="vi"><span>Visits per provider per day <output id="o_vi"></output></span><input type="range" id="vi" min="8" max="50" value="24"></label>
+        <label for="dy"><span>Clinic days per month <output id="o_dy"></output></span><input type="range" id="dy" min="10" max="30" value="21"></label>
+        <label for="dn"><span>First-pass denial rate <output id="o_dn"></output></span><input type="range" id="dn" min="2" max="25" value="10"></label>
+        <label for="ds"><span>Share caused by documentation <output id="o_ds"></output></span><input type="range" id="ds" min="10" max="80" value="40"></label>
+        <label for="rw"><span>Rework cost per denial <output id="o_rw"></output></span><input type="range" id="rw" min="10" max="150" step="5" value="25"></label>
+      </div>
+      <div class="res" aria-live="polite">
+        <div>Rework cost per month</div>
+        <div class="big" id="r_m"></div>
+        <div class="meter"><i id="r_bar"></i></div>
+        <div class="row"><span>Visits per month</span><b id="r_v"></b></div>
+        <div class="row"><span>Documentation denials per month</span><b id="r_d"></b></div>
+        <div class="row"><span>Rework cost per year</span><b id="r_y"></b></div>
+        <div class="row"><span>Staff hours per month, at 20 minutes each</span><b id="r_h"></b></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn g" type="button" id="reset" style="background:none;cursor:pointer;font:inherit;font-weight:600">Reset</button></div>
+      </div>
+    </div>
+    <p class="src">Rework cost per denial is often estimated at about $25 to $120 depending on the claim and payer. Defaults are a sample clinic.</p>
+  </div>
+</section>
+
+<section class="band priv" id="privacy">
+  <div class="in pg">
+    <div class="shield">
+      <svg viewBox="0 0 320 360" role="img" aria-label="Shield with a lock">
+        <path d="M160 18 L292 62 V170 C292 258 232 314 160 342 C88 314 28 258 28 170 V62 Z" fill="#0d6656"/>
+        <path d="M160 18 L292 62 V170 C292 258 232 314 160 342 Z" fill="#0a3d34"/>
+        <path d="M160 46 L268 82 V170 C268 240 220 288 160 314 C100 288 52 240 52 170 V82 Z" fill="none" stroke="#7fe0c4" stroke-width="4" opacity=".6"/>
+        <rect x="112" y="160" width="96" height="84" rx="12" fill="#7fe0c4"/>
+        <path d="M128 160 V136 a32 32 0 0 1 64 0 V160" fill="none" stroke="#7fe0c4" stroke-width="14"/>
+        <circle cx="160" cy="196" r="11" fill="#0a3d34"/><rect x="155" y="200" width="10" height="24" rx="4" fill="#0a3d34"/>
+      </svg>
+    </div>
+    <div>
+      <h2>Patient privacy and security come first, not last.</h2>
+      <p class="lede">A tool that listens in the exam room only works if patients and providers trust it. Superbill Assist is designed around protecting health information at every step.</p>
+      <div class="plist">
+        <div><h3>Consent before recording</h3><p>The patient agrees at check-in, and the provider can pause listening at any time.</p></div>
+        <div><h3>Audio isn't kept</h3><p>Audio is transcribed and then deleted. Only the note and codes the provider approves are saved.</p></div>
+        <div><h3>Minimum necessary data</h3><p>Only what the claim needs is shared with billing, following the HIPAA minimum necessary standard.</p></div>
+        <div><h3>Encrypted and access-controlled</h3><p>Encryption in transit and at rest, role-based access, and an audit log of every view and change.</p></div>
+        <div><h3>HIPAA-compliant hosting</h3><p>Real patient data only on HIPAA-eligible systems covered by a signed Business Associate Agreement.</p></div>
+        <div><h3>No training on patient data</h3><p>Visits are never used to train AI models.</p></div>
+      </div>
+      <p class="note"><b>Today's demo uses invented visits only, with no real patient data.</b> These safeguards are requirements for any clinical pilot, put in place before a single real visit is recorded.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="security">
+  <div class="in">
+    <h2>Security you can check, not just a promise.</h2>
+    <p class="lede">Clinics should ask any vendor that touches patient data hard questions. Here are the answers: what's built into the code today, and what's in place before the first real patient.</p>
+    <div class="sg2">
+      <div class="scol">
+        <h3>Built into the code today</h3>
+        <ul class="tick">
+          <li><span><b>Locked-down pages.</b> A strict content security policy, with a new key on every page load, means only the app's own code can run.</span></li>
+          <li><span><b>HTTPS only.</b> Plain connections are redirected, and browsers are told to always use HTTPS.</span></li>
+          <li><span><b>Nothing stored, nothing logged.</b> Visit notes are analyzed in memory and never written to logs.</span></li>
+          <li><span><b>Abuse protection.</b> Rate limits and strict input checks on every request.</span></li>
+          <li><span><b>No third-party tracking.</b> No ad scripts or analytics, and even the fonts are served by the app itself.</span></li>
+          <li><span><b>Tested.</b> Automated tests for each protection, plus dependency vulnerability scans.</span></li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>In place before the first real patient</h3>
+        <ul class="tick">
+          <li><span><b>Business Associate Agreements</b> with every clinic, and with every vendor that touches patient data.</span></li>
+          <li><span><b>Two-factor sign-in and role-based access</b> for providers, coders and admins, with automatic logout.</span></li>
+          <li><span><b>Encryption in transit and at rest,</b> with keys held in a managed key service.</span></li>
+          <li><span><b>A tamper-evident audit log</b> of who viewed, changed or exported patient data.</span></li>
+          <li><span><b>A documented HIPAA risk analysis,</b> staff training, and a tested breach response plan.</span></li>
+          <li><span><b>Independent proof:</b> an outside penetration test, on a path to a SOC 2 Type II report.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in two">
+    <div>
+      <h2>Questions</h2>
+      <p class="lede">Every code is reviewed by a certified coder, and every query uses non-leading wording that follows AHIMA query guidance.</p>
+    </div>
+    <div>
+      <details open><summary>Does it replace coders?</summary><p>No. It moves the documentation fix to the moment of care, so coders spend their time reviewing instead of chasing providers.</p></details>
+      <details><summary>Is it HIPAA compliant?</summary><p>The demo uses invented data only, so no patient data is involved yet. HIPAA compliance comes from the whole program, not just the code: signed BAAs, a risk analysis, safeguards, training and breach response. All of it is in place before any real visit is recorded.</p></details>
+      <details><summary>Where does patient data go?</summary><p>In a pilot, only to HIPAA-compliant systems under a BAA. Audio is deleted after transcription, and visits are never used to train AI models.</p></details>
+      <details><summary>Which specialties does it cover?</summary><p>The demo covers urgent care and primary care: wounds and repairs, sprains and X-rays, diabetes, back pain, sore throat and immunizations.</p></details>
+      <details><summary>Does it connect to our EHR?</summary><p>Not yet. A pilot would start with a superbill PDF and copy-ready note, then an EHR integration once the workflow proves out.</p></details>
+      <details><summary>Who is Bill?</summary><p>Bill is the AI presenter who narrates the demo video. He's an illustrated character with a computer voice, not a real person.</p></details>
+      <details><summary>How do I see it live?</summary><p>Open the live demo, pick a visit and answer the provider query, or ask the person who sent you this page for a walkthrough.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in builder">
+    <div class="yrs">5+</div>
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,36px);max-width:none">Designed by a customer support and operations professional.</h2>
+      <p class="lede" style="margin-top:10px">Five-plus years fixing slow handoffs between teams, the same problem behind most denials. Designed this prototype and built it with AI tools. Open to remote roles in:</p>
+      <div class="tags"><span>Revenue cycle</span><span>Denials management</span><span>Healthcare billing support</span><span>Customer success, health tech</span></div>
+    </div>
+    <a class="btn d" href="https://claude.ai/artifact/DE8Dqd1MfGxnPP11XXfXXX">Watch Bill's pitch</a>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="in">
+    <h2 style="max-width:18ch">See a claim get fixed in under a minute.</h2>
+    <p class="lede">Open the demo, pick the hand laceration visit, and answer the provider query.</p>
+    <div class="ctas"><a class="btn p" href="https://claude.ai/artifact/GMhBwbW3qQs7LUQJAbtRJQ">Open the live demo</a><a class="btn g" href="https://claude.ai/artifact/DE8Dqd1MfGxnPP11XXfXXX">▶ Watch the video with Bill</a></div>
+    <footer>
+      <span>Superbill Assist · prototype · sample data only</span>
+      <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#roi">Cost calculator</a><a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy</a><a href="#security">Security</a>
+      <span>For a walkthrough, reply to the person who shared this page.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const DEF = {pr:6, vi:24, dy:21, dn:10, ds:40, rw:25};
+  const fmt = {pr:v => v, vi:v => v, dy:v => v, dn:v => v + '%', ds:v => v + '%', rw:v => '$' + v};
+  function calc(){
+    const v = {}; Object.keys(DEF).forEach(k => { v[k] = +$(k).value; $('o_' + k).textContent = fmt[k](v[k]); });
+    const visits = v.pr * v.vi * v.dy, den = visits * v.dn / 100 * v.ds / 100, m = den * v.rw;
+    $('r_m').textContent = money(m); $('r_v').textContent = visits.toLocaleString('en-US');
+    $('r_d').textContent = Math.round(den).toLocaleString('en-US'); $('r_y').textContent = money(m * 12);
+    $('r_h').textContent = Math.round(den / 3).toLocaleString('en-US');
+    $('r_bar').style.width = Math.min(100, m / 400) + '%';
+  }
+  Object.keys(DEF).forEach(k => $(k).addEventListener('input', calc));
+  $('reset').addEventListener('click', () => { Object.entries(DEF).forEach(([k, v]) => $(k).value = v); calc(); });
+  calc();
+
+  // hero screen: the gap gets answered, then resets
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fixed = false;
+  function setFixed(f){
+    fixed = f; $('screen').classList.toggle('fixed', f); $('flag').classList.toggle('ok', f);
+    $('c3c').textContent = f ? '12001' : '1200-'; $('c3d').textContent = f ? 'Simple repair, 2.0 cm' : 'Simple repair, length missing';
+    $('ft').textContent = f ? '✓ Ready for coder' : '⚠ Laceration length is missing';
+    $('fp').textContent = f ? 'Provider answered "2.0 cm". Note and code updated.' : 'Query sent: "Please add the total length repaired, in centimeters."';
+    $('live').textContent = f ? 'Visit complete' : 'Listening';
+  }
+  if (!reduce) setInterval(() => setFixed(!fixed), 3200);
+}
+</script>

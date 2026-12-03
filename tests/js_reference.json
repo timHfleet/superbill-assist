@@ -1,0 +1,447 @@
+{
+ "notes": {
+  "dm": "Established patient, 58 y/o, here for follow-up of type 2 diabetes and hypertension.\nReports home sugars running 180-220. A1c today in office 8.9%, up from 7.6% in spring. Diabetes poorly controlled with hyperglycemia.\nBP 146/92, hypertension not at goal.\nCurrent meds: metformin 1000 mg BID, lisinopril 10 mg daily.\nBMI 32.4. Obesity discussed, diet and walking plan reviewed.\nPlan: start insulin glargine 10 units nightly. Increase lisinopril to 20 mg daily.\nBMP and lipid panel ordered, labs drawn today by venipuncture.\nFollow up in 3 months.",
+  "strep": "New patient, 24 y/o, 3 days of sore throat and fever to 101.2. No cough.\nExam: tonsillar exudate, tender anterior nodes.\nRapid strep performed in office: positive.\nAssessment: strep pharyngitis.\nPrescribed amoxicillin 500 mg BID x 10 days. Return if not improving in 48 hours.",
+  "back": "Established patient, 45 y/o, low back pain for 2 weeks after lifting boxes. Pain with sciatica down the leg.\nAlso has type 2 diabetes, uncontrolled per patient.\nContinue metformin 500 mg BID.\nRecommend ibuprofen OTC, heat, and PT referral.\nTotal time spent on the date of the encounter: 25 minutes.",
+  "ankle": "New patient, 31 y/o, rolled right ankle playing basketball today.\nExam: swelling and tenderness over the lateral malleolus. Able to bear weight with pain.\nX-ray of right ankle, 3 views, done in office: no fracture.\nAssessment: right ankle sprain.\nPlan: rest, ice, ACE wrap, elevation. Ibuprofen OTC as needed. Follow up if not improving in 1 week.",
+  "lac": "Established patient, 27 y/o, cut right hand on a kitchen knife 1 hour ago.\nExam: laceration on the palm of the right hand, no foreign body, tendons intact, sensation normal.\nWound irrigated and closed with simple repair, 4 sutures.\nLast tetanus shot over 10 years ago. Tdap given today.\nAssessment: laceration of right hand.\nPlan: keep dry 24 hours, suture removal in 10 days.",
+  "ankle_noside": "New patient, 40 y/o, sprained ankle stepping off a curb. X-ray of ankle done in office: no fracture. Ibuprofen OTC.",
+  "strep_noresult": "Established patient, 30 y/o, sore throat for 2 days. Rapid strep performed in office. Plan: fluids.",
+  "negated": "New patient, 22 y/o, cough for 5 days. No sore throat. Denies asthma. Recommend acetaminophen.",
+  "bmi_alone": "Established patient, 50 y/o, hypertension stable on lisinopril 10 mg daily, continue. BMI 27.1. ECG performed today, normal.",
+  "empty": "Patient here to talk."
+ },
+ "expected": {
+  "dm": {
+   "before": {
+    "em": "99214",
+    "is_new": false,
+    "basis": "Based on medical decision-making (moderate).",
+    "codes": [
+     [
+      "dx",
+      "E11.65",
+      null
+     ],
+     [
+      "dx",
+      "Z79.4",
+      null
+     ],
+     [
+      "dx",
+      "Z79.84",
+      null
+     ],
+     [
+      "dx",
+      "I10",
+      null
+     ],
+     [
+      "dx",
+      "E66.9",
+      null
+     ],
+     [
+      "dx",
+      "Z68.32",
+      null
+     ],
+     [
+      "cpt",
+      "83036",
+      null
+     ],
+     [
+      "cpt",
+      "36415",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "tip",
+      "Consider add-on G2211 for Medicare patients",
+      false
+     ]
+    ],
+    "mdm": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "strep": {
+   "before": {
+    "em": "99203",
+    "is_new": true,
+    "basis": "Based on medical decision-making (low).",
+    "codes": [
+     [
+      "dx",
+      "J02.0",
+      null
+     ],
+     [
+      "cpt",
+      "87880",
+      null
+     ]
+    ],
+    "alerts": [],
+    "mdm": [
+     2,
+     1,
+     3
+    ]
+   }
+  },
+  "back": {
+   "before": {
+    "em": "99214",
+    "is_new": false,
+    "basis": "Based on medical decision-making (moderate). Time (25 min) supports only 99213, so MDM is used.",
+    "codes": [
+     [
+      "dx",
+      "E11.9",
+      "query"
+     ],
+     [
+      "dx",
+      "Z79.84",
+      null
+     ],
+     [
+      "dx",
+      "M54.4-",
+      "incomplete"
+     ]
+    ],
+    "alerts": [
+     [
+      "fix",
+      "\"Uncontrolled\" diabetes needs a provider query",
+      true
+     ],
+     [
+      "fix",
+      "Sciatica needs a side",
+      true
+     ],
+     [
+      "tip",
+      "Consider add-on G2211 for Medicare patients",
+      false
+     ]
+    ],
+    "mdm": [
+     3,
+     1,
+     3
+    ]
+   },
+   "fixed_note": "Established patient, 45 y/o, low back pain for 2 weeks after lifting boxes. Pain with sciatica down the left leg.\nAlso has type 2 diabetes, poorly controlled with hyperglycemia.\nContinue metformin 500 mg BID.\nRecommend ibuprofen OTC, heat, and PT referral.\nTotal time spent on the date of the encounter: 25 minutes.",
+   "after": {
+    "em": "99214",
+    "is_new": false,
+    "basis": "Based on medical decision-making (moderate). Time (25 min) supports only 99213, so MDM is used.",
+    "codes": [
+     [
+      "dx",
+      "E11.65",
+      null
+     ],
+     [
+      "dx",
+      "Z79.84",
+      null
+     ],
+     [
+      "dx",
+      "M54.42",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "tip",
+      "Consider add-on G2211 for Medicare patients",
+      false
+     ]
+    ],
+    "mdm": [
+     3,
+     1,
+     3
+    ]
+   }
+  },
+  "ankle": {
+   "before": {
+    "em": "99203",
+    "is_new": true,
+    "basis": "Based on medical decision-making (low).",
+    "codes": [
+     [
+      "dx",
+      "S93.401A",
+      null
+     ],
+     [
+      "cpt",
+      "73610",
+      null
+     ]
+    ],
+    "alerts": [],
+    "mdm": [
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  "lac": {
+   "before": {
+    "em": "99212",
+    "is_new": false,
+    "basis": "Based on medical decision-making (straightforward).",
+    "codes": [
+     [
+      "dx",
+      "S61.411A",
+      null
+     ],
+     [
+      "cpt",
+      "1200-",
+      "incomplete"
+     ],
+     [
+      "cpt",
+      "90715",
+      null
+     ],
+     [
+      "cpt",
+      "90471",
+      null
+     ],
+     [
+      "dx",
+      "Z23",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "fix",
+      "Laceration length is missing",
+      true
+     ],
+     [
+      "tip",
+      "Bill the visit only if it was separate from the repair",
+      false
+     ]
+    ],
+    "mdm": [
+     2,
+     1,
+     1
+    ]
+   },
+   "fixed_note": "Established patient, 27 y/o, cut right hand on a kitchen knife 1 hour ago.\nExam: laceration on the palm of the right hand, no foreign body, tendons intact, sensation normal.\nWound irrigated and closed with simple repair, length 2.0 cm, 4 sutures.\nLast tetanus shot over 10 years ago. Tdap given today.\nAssessment: laceration of right hand.\nPlan: keep dry 24 hours, suture removal in 10 days.",
+   "after": {
+    "em": "99212",
+    "is_new": false,
+    "basis": "Based on medical decision-making (straightforward).",
+    "codes": [
+     [
+      "dx",
+      "S61.411A",
+      null
+     ],
+     [
+      "cpt",
+      "12001",
+      null
+     ],
+     [
+      "cpt",
+      "90715",
+      null
+     ],
+     [
+      "cpt",
+      "90471",
+      null
+     ],
+     [
+      "dx",
+      "Z23",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "tip",
+      "Bill the visit only if it was separate from the repair",
+      false
+     ]
+    ],
+    "mdm": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  "ankle_noside": {
+   "before": {
+    "em": "99203",
+    "is_new": true,
+    "basis": "Based on medical decision-making (low).",
+    "codes": [
+     [
+      "dx",
+      "S93.409A",
+      "check"
+     ],
+     [
+      "cpt",
+      "7360-",
+      "incomplete"
+     ]
+    ],
+    "alerts": [
+     [
+      "fix",
+      "Ankle sprain needs a side",
+      false
+     ],
+     [
+      "fix",
+      "X-ray views are missing",
+      false
+     ]
+    ],
+    "mdm": [
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  "strep_noresult": {
+   "before": {
+    "em": "99212",
+    "is_new": false,
+    "basis": "Based on medical decision-making (straightforward).",
+    "codes": [
+     [
+      "dx",
+      "J02.9",
+      "check"
+     ],
+     [
+      "cpt",
+      "87880",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "fix",
+      "Strep test result is missing",
+      false
+     ]
+    ],
+    "mdm": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  "negated": {
+   "before": {
+    "em": "99203",
+    "is_new": true,
+    "basis": "Based on medical decision-making (low).",
+    "codes": [
+     [
+      "dx",
+      "R05.9",
+      null
+     ]
+    ],
+    "alerts": [],
+    "mdm": [
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  "bmi_alone": {
+   "before": {
+    "em": "99212",
+    "is_new": false,
+    "basis": "Based on medical decision-making (straightforward).",
+    "codes": [
+     [
+      "dx",
+      "I10",
+      null
+     ],
+     [
+      "cpt",
+      "93000",
+      null
+     ]
+    ],
+    "alerts": [
+     [
+      "tip",
+      "BMI recorded without a weight diagnosis",
+      false
+     ],
+     [
+      "tip",
+      "Consider add-on G2211 for Medicare patients",
+      false
+     ]
+    ],
+    "mdm": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  "empty": {
+   "before": {
+    "em": "99212",
+    "is_new": false,
+    "basis": "Based on medical decision-making (straightforward).",
+    "codes": [],
+    "alerts": [
+     [
+      "fix",
+      "No billable diagnosis found",
+      false
+     ]
+    ],
+    "mdm": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ }
+}

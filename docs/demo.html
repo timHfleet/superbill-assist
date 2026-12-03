@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vLfGkouD7Wiy3CkurDI5nAwW3dOfaX/CDENc/skgxqs='; style-src 'self' 'sha256-rWiifZRmpPiuLoo1WHmgkR+94NjDtAfv4S0N/BOdZ8Y='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>Superbill Assist · Coding demo</title>
+<link rel="stylesheet" href="static/fonts.css">
+<script src="static/engine.js"></script>
+</head>
+<body>
+<style>
+:root{color-scheme:light;--ink:#10201c;--muted:#4c5f5a;--line:#d9e3e0;--tint:#eef6f3;--deep:#0a3d34;--green:#0d6656;--mint:#7fe0c4;--warn:#b4500a;--warnSoft:#fdeedd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:16px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header a{color:#cfe9e1;text-decoration:none}
+header strong{font:700 20px "Instrument Sans",sans-serif;margin-right:auto}
+main{display:grid;gap:24px;padding:24px max(4vw,16px);max-width:1280px;margin:0 auto}
+@media(min-width:960px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+h1{font:700 28px/1.1 "Instrument Sans",sans-serif;margin:0 0 4px}
+h2{font:700 19px "Instrument Sans",sans-serif;margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.visits{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.visits button,.btn{font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.visits button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.btn.p{background:var(--green);color:#fff;border-color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+textarea{width:100%;min-height:300px;font:14px/1.6 "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.em{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.em b{font:600 40px "IBM Plex Mono",monospace;color:var(--green)}
+.mdm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mdm div{background:var(--tint);border-radius:10px;padding:10px;font-size:13px}
+.mdm strong{display:block;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}
+td.c{font:600 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.ev{color:var(--muted);font-size:13px;margin-top:3px}
+mark{background:#ffe27a;border-radius:3px;padding:0 2px}
+.flag{font-size:12px;font-weight:600;color:var(--warn);background:var(--warnSoft);border-radius:999px;padding:1px 8px;margin-left:6px}
+.alert{border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--tint)}
+.alert.fix{background:var(--warnSoft);border:2px solid var(--warn)}
+.alert.fix strong{color:var(--warn)}
+.alert p{margin:4px 0 0;font-size:14px}
+.alert .q{font-style:italic}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.pill{font-weight:600;border-radius:999px;padding:4px 12px;font-size:14px}
+.ready{background:#dcefe9;color:var(--green)}.notready{background:var(--warnSoft);color:var(--warn)}
+.priv{font-size:13px;color:var(--muted);border-left:3px solid var(--green);padding-left:10px;margin-top:14px}
+</style>
+
+<header><strong>Superbill Assist</strong><a href="index.html">Website</a><a href="demo.html" aria-current="page">Coding demo</a><a href="video.html">Video</a></header>
+<main>
+  <section>
+    <h1>Coding workbench</h1>
+    <p class="muted">Pick a sample visit or paste a note. Codes update as you type.</p>
+    <div class="visits" id="visits" role="group" aria-label="Sample visits"></div>
+    <label for="note" class="muted">Visit note</label>
+    <textarea id="note" spellcheck="false"></textarea>
+    <p class="priv">Sample visits are invented. In this online demo, notes are analyzed inside your browser and never leave your device. Don't paste real patient information.</p>
+  </section>
+  <section aria-live="polite">
+    <div class="card">
+      <div class="em"><b id="em">—</b><span id="basis" class="muted"></span></div>
+      <div class="mdm" id="mdm"></div>
+      <div class="status"><span id="ready" class="pill"></span><button class="btn p" id="sb" type="button">Download superbill</button><span id="sbStatus" class="muted"></span></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Documentation alerts</h2><div id="alerts"></div></div>
+    <div class="card" style="margin-top:16px"><h2>Suggested codes</h2><table><tbody id="codes"></tbody></table></div>
+  </section>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let visits = [], current = null, timer = null, last = null;
+  // On the static site (GitHub Pages) the engine runs in this browser; with the Flask app it's the server API.
+  const local = window.superbillLocalApi;
+  async function post(url, body){ const r = local ? await local(url, body) : await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); return r; }
+  function render(a){
+    last = a;
+    $('em').textContent = a.em; $('basis').textContent = a.basis;
+    $('mdm').innerHTML = a.mdm.map(m => `<div><strong>${esc(m.label)}: ${['','Straightforward','Low','Moderate','High'][m.level]}</strong>${esc(m.why)}</div>`).join('');
+    $('ready').textContent = a.ready_for_coder ? 'Ready for coder' : 'Fix gaps before sending'; $('ready').className = 'pill ' + (a.ready_for_coder ? 'ready' : 'notready');
+    $('alerts').innerHTML = a.alerts.length ? a.alerts.map(x => `<div class="alert ${x.sev}"><strong>${esc(x.title)}</strong><p>${esc(x.detail)}</p>${x.query ? `<p class="q">Query: "${esc(x.query)}"</p>` : ''}${x.can_apply ? `<p><button class="btn" type="button" data-id="${esc(x.id)}">Provider answered: ${esc(x.answer)}</button></p>` : ''}</div>`).join('') : '<p class="muted">No documentation gaps found.</p>';
+    $('codes').innerHTML = a.codes.map(c => `<tr><td class="c">${esc(c.code)}</td><td>${esc(c.desc)}${c.flag ? `<span class="flag">${esc(c.flag)}</span>` : ''}${c.evidence ? `<div class="ev">${esc(c.evidence.before)}<mark>${esc(c.evidence.match)}</mark>${esc(c.evidence.after)}</div>` : ''}</td><td class="muted">${c.type === 'dx' ? 'ICD-10' : 'CPT'}</td></tr>`).join('') || '<tr><td class="muted">No codes yet.</td></tr>';
+  }
+  async function run(){
+    const note = $('note').value;
+    if (!note.trim()){ $('em').textContent = '—'; $('basis').textContent = 'Paste or pick a note.'; $('alerts').innerHTML = ''; $('codes').innerHTML = ''; $('mdm').innerHTML = ''; $('ready').textContent = ''; return; }
+    try { render(await (await post('/api/analyze', {note})).json()); } catch (e) { $('basis').textContent = e.message; }
+  }
+  $('note').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 250); });
+  $('alerts').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return;
+    const r = await (await post('/api/answer', {note:$('note').value, alert_id:b.dataset.id})).json();
+    $('note').value = r.note; render(r.analysis);
+  });
+  $('sb').addEventListener('click', async () => {
+    if (!$('note').value.trim()) return;
+    const v = visits.find(x => x.id === current), label = v ? `${v.time} ${v.title}` : 'Visit';
+    try {
+      const blob = await (await post('/api/superbill', {note:$('note').value, label})).blob();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'superbill.txt'; a.click(); URL.revokeObjectURL(a.href);
+      $('sbStatus').textContent = last && !last.ready_for_coder ? 'Downloaded, marked not ready.' : 'Downloaded.';
+    } catch (e) { $('sbStatus').textContent = e.message; }
+  });
+  function pick(id){ current = id; const v = visits.find(x => x.id === id); $('note').value = v.note; document.querySelectorAll('#visits button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === id)); run(); }
+  (local ? local('/api/visits') : fetch('/api/visits')).then(r => r.json()).then(list => {
+    visits = list;
+    $('visits').innerHTML = list.map(v => `<button type="button" data-v="${esc(v.id)}" aria-pressed="false">${esc(v.time)} · ${esc(v.title)}</button>`).join('');
+    $('visits').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) pick(b.dataset.v); });
+    pick('lac');
+  });
+}
+</script>
+
+</body>
+</html>
