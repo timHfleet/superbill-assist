@@ -106,7 +106,7 @@ def page(name: str, title: str) -> str:
         body = body.replace('aria-current="page">Coding workbench</a></header>',
                             'aria-current="page">Coding workbench</a>' + account_links(user) + "</header>")
     else:
-        body = body.replace('<a class="btn p" href="/app">Try the app</a>', '<a class="l" href="/login">Sign in</a><a class="btn p" href="/app">Try the app</a>')
+        body = body.replace('<a class="l" href="#faq">FAQ</a></div>', '<a class="l" href="#faq">FAQ</a><a class="l" href="/login">Sign in</a></div>')
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             + (f"<meta name='csrf-token' content='{csrf_token()}'>" if user else "") +
             "<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>"
@@ -118,7 +118,7 @@ def account_links(user) -> str:
             '<form method="post" action="/logout" style="display:inline;margin:0">'
             f'<input type="hidden" name="csrf" value="{csrf_token()}">'
             '<button type="submit" style="font:inherit;color:#cfe9e1;background:none;border:1px solid #2f6a5e;'
-            'border-radius:999px;padding:4px 12px;cursor:pointer">Sign out</button></form>')
+            'border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer">Sign out</button></form>')
 
 
 def content_security_policy(nonce: str) -> str:

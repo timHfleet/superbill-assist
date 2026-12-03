@@ -1,19 +1,19 @@
 :root{color-scheme:light;--ink:#10201c;--muted:#4c5f5a;--line:#d9e3e0;--tint:#eef6f3;--deep:#0a3d34;--green:#0d6656;--mint:#7fe0c4;--warn:#b4500a;--warnSoft:#fdeedd}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--tint);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
-header{background:var(--deep);color:#fff;padding:16px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-header a{color:#cfe9e1;text-decoration:none}
+header{background:var(--deep);color:#fff;padding:6px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header a{color:#cfe9e1;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header strong{font:700 20px "Instrument Sans",sans-serif;margin-right:auto}
 header strong a{color:#fff}
-main{max-width:460px;margin:48px auto;padding:0 16px}
+main{max-width:460px;margin:clamp(20px,6vw,48px) auto;padding:0 16px}
 main.wide{max-width:760px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,28px)}
 h1{font:700 28px/1.15 "Instrument Sans",sans-serif;margin:0 0 6px}
 h2{font:700 19px "Instrument Sans",sans-serif;margin:28px 0 10px}
 p{margin:0 0 12px}
 .muted{color:var(--muted);font-size:14px}
 label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-input{width:100%;font:16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}
+input{width:100%;min-height:48px;font:16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}
 input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .hint{font-size:13px;color:var(--muted);margin-top:4px}
 .btn{display:inline-block;font:600 15px inherit;font-family:inherit;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;cursor:pointer;min-height:44px;text-decoration:none}
@@ -23,6 +23,7 @@ form .btn{width:100%;margin-top:22px}
 .ok{background:#dcefe9;border-left:4px solid var(--green);border-radius:8px;padding:10px 12px;margin:14px 0 0;font-size:14px}
 .switch{text-align:center;margin-top:18px;font-size:14px}
 .switch a,.card a:not(.btn){color:var(--green)}
+.switch a{display:inline-block;padding:12px 4px}
 .priv{font-size:13px;color:var(--muted);border-left:3px solid var(--green);padding-left:10px;margin-top:20px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:16px 0 0}
 dt{color:var(--muted);font-size:14px}dd{margin:0}
