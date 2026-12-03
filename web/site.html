@@ -172,6 +172,73 @@ details p{color:var(--muted);margin-top:8px}
 footer{border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;color:#a9d6c8;font-size:14px}
 footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr)}.sg>div+div{border-left:0;border-top:1px solid #e2eae7}.gap .fix{padding-right:0;padding-bottom:44px}}
+/* hero, enhanced: glow behind the live screen, a tilted screen, a stage tracker, a pop-up result */
+.hero{background:radial-gradient(55% 60% at 78% 62%,rgba(127,224,196,.22),rgba(127,224,196,0) 70%),radial-gradient(40% 40% at 10% 0%,rgba(13,102,86,.55),rgba(13,102,86,0) 70%),var(--deep)}
+.btn.p:hover{box-shadow:0 0 0 6px rgba(127,224,196,.2)}
+.btn.g:hover{background:rgba(255,255,255,.08)}
+.stage{position:relative}
+@media(min-width:960px){.screen{transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transition:transform .7s}.stage:hover .screen{transform:none}}
+.screen .tr p,.screen .code,.flag{transition:opacity .35s,transform .35s,background .4s,border-color .4s}
+.screen .off{opacity:0;transform:translateY(6px)}
+.screen .code.warn{background:#fbeedd;border-radius:6px}
+.screen .code.warn .mono{color:#a4500c}
+.screen .code.good{background:#dcefe9;border-radius:6px}
+.tr p.ans b{color:#0d6656}
+.wave{display:inline-flex;gap:2px;align-items:center;height:14px}
+.wave i{width:3px;height:100%;border-radius:2px;background:#a4500c;transform-origin:center;animation:eq .9s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:-.3s}.wave i:nth-child(3){animation-delay:-.6s}.wave i:nth-child(4){animation-delay:-.15s}
+.screen.fixed .wave i{animation:none;transform:scaleY(.3);background:#0d6656}
+.screen.fixed .bar em{color:#0d6656}
+.bar em::before{display:none}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:12px 18px 16px;gap:8px;border-top:1px solid #e2eae7;background:#f6faf8}
+.stages li{font-size:13px;line-height:1.25;color:#7a8b86;padding-top:10px;border-top:4px solid #dbe5e2;transition:color .3s,border-color .3s}
+.stages li.on{color:#10201c;border-color:#0d6656;font-weight:600}
+.stages li.on.w{border-color:#a4500c}
+.pop{position:absolute;right:-10px;top:-18px;z-index:2;background:var(--mint);color:#06281f;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+.pop.show{opacity:1;transform:none}
+@media(max-width:600px){.pop{right:8px;top:-20px}}
+/* code ticker */
+.ticker{background:#072e27;color:#cfe9e1;overflow:hidden;padding-block:14px;border-block:1px solid rgba(255,255,255,.08)}
+.track{display:flex;gap:12px;width:max-content;animation:tick 48s linear infinite}
+.grp{display:flex;gap:12px}
+.ticker:hover .track{animation-play-state:paused}
+.chip{display:inline-flex;gap:10px;align-items:center;white-space:nowrap;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-size:14px}
+.chip b{font:600 14px "IBM Plex Mono",monospace;color:var(--mint)}
+.chip.f b{color:#ffb27a}
+@keyframes tick{to{transform:translateX(calc(-50% - 6px))}}
+/* problem: stamps land, one claim in ten drawn */
+.gap,.step{transition:transform .2s,box-shadow .2s}
+.gap:hover,.step:hover{transform:translateY(-4px);box-shadow:0 18px 32px -22px rgba(10,61,52,.5)}
+.gaps.play .stamp{animation:slam .5s cubic-bezier(.2,1.6,.4,1) backwards}
+.gaps.play .gap:nth-child(2) .stamp{animation-delay:.25s}
+.gaps.play .gap:nth-child(3) .stamp{animation-delay:.5s}
+@keyframes slam{from{opacity:0;transform:rotate(-24deg) scale(2.6)}}
+.units{display:flex;gap:6px;margin-bottom:14px}
+.units i{width:20px;height:26px;border-radius:3px;background:color-mix(in srgb,var(--green) 30%,transparent);position:relative}
+.units i::after{content:"";position:absolute;left:4px;right:4px;top:6px;height:2px;background:var(--bg);box-shadow:0 5px 0 var(--bg),0 10px 0 var(--bg);opacity:.8}
+.units i.x{background:var(--warn)}
+.eq rect{transform-box:fill-box;transform-origin:center;animation:eq 1s ease-in-out infinite alternate}
+.eq rect:nth-child(2n){animation-delay:-.4s}.eq rect:nth-child(3n){animation-delay:-.7s}
+/* Bill video */
+.watch{background:var(--deep);color:#fff}
+.wgrid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.wgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.watch .lede{color:#cfe9e1}
+.watch .btn{margin-top:26px}
+.player{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(70% 80% at 30% 40%,#14715f,#06281f);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.player svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{position:absolute;left:6%;top:9%;background:#fff;color:#10201c;font:700 clamp(15px,2vw,20px) "Instrument Sans",sans-serif;border-radius:14px 14px 14px 4px;padding:8px 16px}
+.play{position:absolute;left:50%;top:50%;width:clamp(64px,9vw,92px);aspect-ratio:1;margin:calc(clamp(64px,9vw,92px)/-2) 0 0 calc(clamp(64px,9vw,92px)/-2);border-radius:50%;background:var(--mint);display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.play::before{content:"";margin-left:6px;border-left:26px solid #06281f;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.player:hover .play,.player:focus-visible .play{transform:scale(1.08);box-shadow:0 0 0 12px rgba(127,224,196,.22)}
+.player:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.chapters{position:absolute;left:0;right:0;bottom:30px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 4%}
+.chapters span{font-size:13px;color:#cfe9e1;border-top:3px solid rgba(255,255,255,.25);padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapters span:first-child{border-color:var(--mint)}
+.time{position:absolute;right:4%;top:9%;font:600 14px "IBM Plex Mono",monospace;background:rgba(0,0,0,.35);border-radius:8px;padding:4px 10px}
+.vlabel{position:absolute;left:4%;bottom:8px;font-size:13px;color:#a9d6c8}
+@media(max-width:520px){.chapters{display:none}.bubble{font-size:14px;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -192,8 +259,10 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
       </div>
       <div class="proof"><span>Urgent care and primary care</span><span>ICD-10-CM and CPT</span><span>Privacy and security by design</span><span>A certified coder signs off</span></div>
     </div>
+    <div class="stage">
+    <div class="pop" id="pop" aria-hidden="true">✓ Denial avoided</div>
     <div class="screen" id="screen" aria-label="Superbill Assist screen showing a visit with one documentation gap">
-      <div class="bar"><b></b><b></b><b></b>&nbsp;10:10 · Hand laceration · S.R., 27<em id="live">Listening</em></div>
+      <div class="bar"><b></b><b></b><b></b>&nbsp;10:10 · Hand laceration · S.R., 27<em><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="live">Listening</span></em></div>
       <div class="sg">
         <div class="tr">
           <div class="lab">Transcript</div>
@@ -201,6 +270,7 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
           <p><b>DOCTOR</b>It's across the palm of your right hand. Tendons work, feeling is normal.</p>
           <p><b>DOCTOR</b>I'll close it with a simple repair. Four stitches.</p>
           <p><b>DOCTOR</b>And we'll give you a Tdap today.</p>
+          <p class="ans" id="ans" hidden><b>DOCTOR · ANSWERING THE QUERY</b>The cut is 2.0 centimeters long.</p>
         </div>
         <div>
           <div class="lab">Suggested codes</div>
@@ -212,21 +282,34 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
         </div>
       </div>
       <div class="flag" id="flag"><strong id="ft">⚠ Laceration length is missing</strong><p id="fp">Query sent: "Please add the total length repaired, in centimeters."</p></div>
+      <ol class="stages" id="stages" aria-hidden="true"><li class="on">Listening</li><li class="on w">Gap flagged</li><li>Provider answers</li><li>Ready to bill</li></ol>
+    </div>
     </div>
   </div>
 </header>
+
+<div class="ticker" aria-label="Codes Superbill Assist suggests">
+  <div class="track">
+    <div class="grp">
+      <span class="chip"><b>99213</b>Office visit, established</span><span class="chip"><b>J02.0</b>Strep pharyngitis</span><span class="chip"><b>87880</b>Rapid strep test</span><span class="chip f"><b>S93.40-</b>Ankle sprain, side missing</span><span class="chip"><b>S93.401A</b>Right ankle sprain</span><span class="chip"><b>73610</b>X-ray, ankle</span><span class="chip"><b>12001</b>Simple repair, 2.0 cm</span><span class="chip"><b>90715</b>Tdap vaccine</span><span class="chip f"><b>E11.9</b>"Uncontrolled" diabetes</span><span class="chip"><b>E11.65</b>Type 2 diabetes, hyperglycemia</span><span class="chip"><b>M54.42</b>Sciatica, left side</span><span class="chip"><b>99214</b>Office visit, moderate</span>
+    </div>
+    <div class="grp" aria-hidden="true">
+      <span class="chip"><b>99213</b>Office visit, established</span><span class="chip"><b>J02.0</b>Strep pharyngitis</span><span class="chip"><b>87880</b>Rapid strep test</span><span class="chip f"><b>S93.40-</b>Ankle sprain, side missing</span><span class="chip"><b>S93.401A</b>Right ankle sprain</span><span class="chip"><b>73610</b>X-ray, ankle</span><span class="chip"><b>12001</b>Simple repair, 2.0 cm</span><span class="chip"><b>90715</b>Tdap vaccine</span><span class="chip f"><b>E11.9</b>"Uncontrolled" diabetes</span><span class="chip"><b>E11.65</b>Type 2 diabetes, hyperglycemia</span><span class="chip"><b>M54.42</b>Sciatica, left side</span><span class="chip"><b>99214</b>Office visit, moderate</span>
+    </div>
+  </div>
+</div>
 
 <section class="band" id="problem">
   <div class="in">
     <h2>Small documentation gaps turn into denied claims.</h2>
     <p class="lede">Billing usually finds the gap weeks later. By then the provider has seen hundreds of patients, and the fix takes a query, a reply, an addendum and a resubmission.</p>
-    <div class="gaps">
+    <div class="gaps" id="gaps">
       <div class="gap"><h3>Sciatica, no side</h3><p>Left leg or right? The code needs laterality, and the note doesn't say.</p><div class="fix">Caught live: "Which leg?" → M54.42</div><span class="stamp">DENIED</span></div>
       <div class="gap"><h3>Laceration, no length</h3><p>Repair codes are billed by total length in centimeters. No length, no payment.</p><div class="fix">Caught live: "2.0 cm" → 12001</div><span class="stamp">DENIED</span></div>
       <div class="gap"><h3>"Uncontrolled" diabetes</h3><p>Ambiguous under coding rules. Hyperglycemia or hypoglycemia has to be stated.</p><div class="fix">Caught live: "High sugars" → E11.65</div><span class="stamp">DENIED</span></div>
     </div>
     <div class="stats">
-      <div class="stat"><b>About 1 in 10</b>claims is denied on first submission.</div>
+      <div class="stat"><div class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i></div><b>About 1 in 10</b>claims is denied on first submission.</div>
       <div class="stat"><b>Most</b>denials are avoidable with complete documentation up front.</div>
       <div class="stat"><b>Weeks</b>can pass between the visit and the denial, when memory of the visit has faded.</div>
     </div>
@@ -238,11 +321,29 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
   <div class="in">
     <h2>Four steps, all during the visit.</h2>
     <div class="steps">
-      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#0d6656"><rect x="96" y="22" width="48" height="60" rx="24"/><rect x="116" y="82" width="8" height="18"/><rect x="96" y="98" width="48" height="6" rx="3"/></g><g fill="#a4500c" opacity=".8"><rect x="34" y="50" width="6" height="20" rx="3"/><rect x="46" y="40" width="6" height="40" rx="3"/><rect x="58" y="52" width="6" height="16" rx="3"/><rect x="176" y="44" width="6" height="32" rx="3"/><rect x="188" y="54" width="6" height="12" rx="3"/><rect x="200" y="38" width="6" height="44" rx="3"/></g></svg><span class="n">Step 1</span><h3>Listens</h3><p>Ambient dictation transcribes the provider and patient, labelled by speaker.</p></div>
+      <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#0d6656"><rect x="96" y="22" width="48" height="60" rx="24"/><rect x="116" y="82" width="8" height="18"/><rect x="96" y="98" width="48" height="6" rx="3"/></g><g class="eq" fill="#a4500c" opacity=".8"><rect x="34" y="50" width="6" height="20" rx="3"/><rect x="46" y="40" width="6" height="40" rx="3"/><rect x="58" y="52" width="6" height="16" rx="3"/><rect x="176" y="44" width="6" height="32" rx="3"/><rect x="188" y="54" width="6" height="12" rx="3"/><rect x="200" y="38" width="6" height="44" rx="3"/></g></svg><span class="n">Step 1</span><h3>Listens</h3><p>Ambient dictation transcribes the provider and patient, labelled by speaker.</p></div>
       <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="40" y="14" width="160" height="92" rx="8" fill="#fff" stroke="#c9d6d2" stroke-width="2"/><g fill="#c9d6d2"><rect x="56" y="30" width="90" height="7" rx="3"/><rect x="56" y="46" width="120" height="7" rx="3"/><rect x="56" y="62" width="104" height="7" rx="3"/></g><g fill="#0d6656"><rect x="56" y="80" width="46" height="14" rx="7"/><rect x="108" y="80" width="38" height="14" rx="7"/><rect x="152" y="80" width="32" height="14" rx="7"/></g></svg><span class="n">Step 2</span><h3>Drafts note and codes</h3><p>A structured note, E/M level, ICD-10 and CPT codes, each linked to the sentence that supports it.</p></div>
       <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="40" y="24" width="160" height="72" rx="10" fill="#fbeedd" stroke="#a4500c" stroke-width="3"/><path d="M78 74 L92 46 L106 74Z" fill="#a4500c"/><rect x="91" y="54" width="2.5" height="10" fill="#fff"/><rect x="91" y="67" width="2.5" height="3" fill="#fff"/><g fill="#a4500c" opacity=".55"><rect x="118" y="48" width="64" height="7" rx="3"/><rect x="118" y="63" width="48" height="7" rx="3"/></g></svg><span class="n">Step 3</span><h3>Flags the gap</h3><p>Missing side, length, specificity or a conflicting word. It drafts a one-line query for the provider.</p></div>
       <div class="step"><svg viewBox="0 0 240 120" aria-hidden="true"><circle cx="120" cy="60" r="38" fill="none" stroke="#dcefe9" stroke-width="10"/><circle cx="120" cy="60" r="38" fill="none" stroke="#0d6656" stroke-width="10" stroke-dasharray="229 239" transform="rotate(-90 120 60)" stroke-linecap="round"/><path d="M104 60 l11 11 l21 -22" fill="none" stroke="#0d6656" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">Step 4</span><h3>Fixed and sent</h3><p>The provider answers, the note and codes update, and the visit goes to the coder ready to bill.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band watch" id="video">
+  <div class="in wgrid">
+    <div>
+      <h2>Meet Bill. He shows it working in 100 seconds.</h2>
+      <p class="lede">Bill is an AI presenter, labelled as one. He follows a real-looking visit from first word to ready claim, then covers privacy and security.</p>
+      <a class="btn p" href="https://claude.ai/artifact/DE8Dqd1MfGxnPP11XXfXXX">▶ Play the walkthrough</a>
+    </div>
+    <a class="player" href="https://claude.ai/artifact/DE8Dqd1MfGxnPP11XXfXXX" aria-label="Play Bill's 100-second walkthrough">
+      <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="eq" fill="#7fe0c4" opacity=".28"><rect x="140" y="150" width="10" height="60" rx="5"/><rect x="160" y="120" width="10" height="120" rx="5"/><rect x="180" y="140" width="10" height="80" rx="5"/><rect x="200" y="105" width="10" height="150" rx="5"/><rect x="220" y="135" width="10" height="90" rx="5"/><rect x="410" y="130" width="10" height="100" rx="5"/><rect x="430" y="110" width="10" height="140" rx="5"/><rect x="450" y="145" width="10" height="70" rx="5"/><rect x="470" y="120" width="10" height="120" rx="5"/><rect x="490" y="150" width="10" height="60" rx="5"/></g></svg>
+      <span class="bubble">Hi, I'm Bill!</span>
+      <span class="time">1:40</span>
+      <span class="play"></span>
+      <div class="chapters"><span>Problem</span><span>Listens</span><span>Flags</span><span>Fix</span><span>Privacy</span><span>Security</span></div>
+      <span class="vlabel">AI presenter · narrated walkthrough</span>
+    </a>
   </div>
 </section>
 
@@ -417,16 +518,41 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
   $('reset').addEventListener('click', () => { Object.entries(DEF).forEach(([k, v]) => $(k).value = v); calc(); });
   calc();
 
-  // hero screen: the gap gets answered, then resets
+  // hero screen plays a whole visit: transcript, codes, the gap, the provider's answer, ready to bill
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let fixed = false;
+  const scr = $('screen'), lines = [...scr.querySelectorAll('.tr p:not(.ans)')], codes = [...scr.querySelectorAll('.code')];
+  const stages = [...$('stages').children], c3 = $('c3');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const stage = n => stages.forEach((li, i) => { li.classList.toggle('on', i <= n); li.classList.toggle('w', i <= n && n === 1); });
   function setFixed(f){
-    fixed = f; $('screen').classList.toggle('fixed', f); $('flag').classList.toggle('ok', f);
+    scr.classList.toggle('fixed', f); $('flag').classList.toggle('ok', f); $('pop').classList.toggle('show', f);
+    c3.classList.toggle('warn', !f); c3.classList.toggle('good', f);
     $('c3c').textContent = f ? '12001' : '1200-'; $('c3d').textContent = f ? 'Simple repair, 2.0 cm' : 'Simple repair, length missing';
     $('ft').textContent = f ? '✓ Ready for coder' : '⚠ Laceration length is missing';
     $('fp').textContent = f ? 'Provider answered "2.0 cm". Note and code updated.' : 'Query sent: "Please add the total length repaired, in centimeters."';
     $('live').textContent = f ? 'Visit complete' : 'Listening';
   }
-  if (!reduce) setInterval(() => setFixed(!fixed), 3200);
+  async function play(){
+    for (;;){
+      setFixed(false); c3.classList.remove('warn'); $('ans').hidden = false; stage(0);
+      [...lines, ...codes, $('flag'), $('ans')].forEach(el => el.classList.add('off'));
+      await wait(500);
+      for (const el of lines){ el.classList.remove('off'); await wait(650); }
+      for (const el of codes){ el.classList.remove('off'); await wait(220); }
+      await wait(400); c3.classList.add('warn'); $('flag').classList.remove('off'); stage(1);
+      await wait(2600); $('ans').classList.remove('off'); stage(2);
+      await wait(1100); setFixed(true); stage(3);
+      await wait(4200);
+    }
+  }
+  c3.classList.add('warn');
+  if (!reduce) play();
+
+  // denial stamps land when the problem section scrolls into view
+  const gaps = $('gaps');
+  if (!reduce && 'IntersectionObserver' in window){
+    const stampObs = new IntersectionObserver(es => { if (es[0].isIntersecting){ gaps.classList.add('play'); stampObs.disconnect(); } }, {threshold: .4});
+    stampObs.observe(gaps);
+  }
 }
 </script>
