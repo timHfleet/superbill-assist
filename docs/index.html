@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3qJloh1uoghCSUO0yBWZYzeBujNQOFWGQaK44/k/YPA='; style-src 'self' 'sha256-aihDxJBZNqIzcQhJaD9gj4X24dY/klgao+gZQHCDq0g='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3qJloh1uoghCSUO0yBWZYzeBujNQOFWGQaK44/k/YPA=' 'sha256-9Ho5X96kbWdAw98rwdaA5DmkUoa8phDoXDzrBg69w0Y='; style-src 'self' 'sha256-dYnF0DMHZ+q9SHCWQ4JRMcxdeDYq7KZSlAiHz7egnhY='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Superbill Assist</title>
 <link rel="stylesheet" href="static/fonts.css">
@@ -227,7 +227,7 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .units i.x{background:var(--warn)}
 .eq rect{transform-box:fill-box;transform-origin:center;animation:eq 1s ease-in-out infinite alternate}
 .eq rect:nth-child(2n){animation-delay:-.4s}.eq rect:nth-child(3n){animation-delay:-.7s}
-/* Bill video */
+/* SuperBill video */
 .watch{background:var(--deep);color:#fff}
 .wgrid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
 @media(min-width:900px){.wgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -246,13 +246,71 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .time{position:absolute;right:4%;top:9%;font:600 14px "IBM Plex Mono",monospace;background:rgba(0,0,0,.35);border-radius:8px;padding:4px 10px}
 .vlabel{position:absolute;left:4%;bottom:8px;font-size:13px;color:#a9d6c8}
 @media(max-width:520px){.chapters{display:none}.bubble{font-size:14px;padding:6px 12px}}
+/* What it's for */
+.for{background:var(--tint)}
+.forgrid{display:grid;gap:clamp(28px,4vw,56px)}
+@media(min-width:960px){.forgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.kick{font:600 14px "IBM Plex Mono",ui-monospace,monospace;color:light-dark(#0d6656,#7fe0c4);letter-spacing:.04em;margin:0 0 12px}
+.sbmeet{display:flex;align-items:center;gap:16px;margin-top:28px;max-width:100%;padding:10px 24px 10px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.4 "IBM Plex Sans",system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 14px 30px -18px rgba(10,61,52,.5);transition:transform .15s}
+.sbmeet:hover{transform:translateY(-2px)}
+.sbmeet .sbface{width:88px;height:88px}
+.sbsay b{display:block;font:700 19px/1.2 "Instrument Sans",system-ui,sans-serif;margin-bottom:2px}
+.sbsay span{color:var(--muted)}
+.forcards{display:grid;gap:14px}
+.fc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.fc .ic{grid-row:span 2;align-self:start;font:600 13px "IBM Plex Mono",ui-monospace,monospace;background:var(--green);color:#fff;border-radius:10px;padding:8px 0;width:64px;text-align:center}
+.fc.no .ic{background:var(--line);color:var(--ink)}
+.fc ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.fc li+li{margin-top:4px}
+@media(max-width:480px){.fc{grid-template-columns:minmax(0,1fr)}.fc .ic{grid-row:auto;justify-self:start;margin-bottom:8px}.sbmeet{border-radius:24px}.sbmeet .sbface{width:68px;height:68px}}
+/* SuperBill, the guide: a face that follows the pointer, scripted answers, and the narration clips from the video */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sbface{display:block;width:56px;height:56px;flex:none;border-radius:50%}
+.sbface svg{display:block;width:100%;height:100%}
+.talking .sbhd{animation:sbbob .32s ease-in-out infinite alternate}
+@keyframes sbbob{to{transform:translateY(-2.5px)}}
+.sb{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.sb>*{pointer-events:auto}
+.sblaunch{display:flex;align-items:center;gap:10px;padding:5px 20px 5px 5px;border-radius:999px;border:2px solid var(--mint);background:var(--deep);color:#fff;font:600 16px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 16px 36px -14px rgba(0,0,0,.55);transition:transform .15s}
+.sblaunch:hover{transform:translateY(-2px)}
+.sblaunch .sbface{width:48px;height:48px}
+.sblaunch[aria-expanded=true]{padding:5px}
+.sblaunch[aria-expanded=true] .sblbl{display:none}
+.sblaunch:focus-visible,.sbx:focus-visible,.sbchips button:focus-visible,.sbmeet:focus-visible,.sbacts>*:focus-visible,.sbform .btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.sbtip{position:relative;max-width:270px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 42px 12px 14px;font-size:15px;line-height:1.45;box-shadow:0 16px 36px -16px rgba(0,0,0,.45);animation:sbin .35s ease-out}
+.sbtip b{display:block}
+@keyframes sbin{from{opacity:0;transform:translateY(8px)}}
+.sbpanel{width:min(400px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 60px -20px rgba(0,0,0,.55);overflow:hidden;animation:sbin .25s ease-out}
+.sb[hidden],.sbpanel[hidden],.sbtip[hidden]{display:none}
+.sbhead{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 12px;background:var(--deep);color:#fff}
+.sbhead>div{flex:1}
+.sbhead h2{font-size:20px;max-width:none}
+.sbhead p{font-size:13px;color:#cfe9e1;line-height:1.35}
+.sbx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.sbtip .sbx{position:absolute;top:2px;right:2px;width:38px;height:38px;font-size:22px;color:var(--muted)}
+.sblog{flex:1;min-height:150px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.sbm{max-width:90%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.sbm.b{background:var(--tint);border-bottom-left-radius:4px;align-self:flex-start}
+.sbm.u{background:var(--green);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.sbm .cap{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-style:italic}
+.sbacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sbacts a,.sbacts button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid light-dark(#0d6656,#7fe0c4);background:var(--card);color:light-dark(#0d6656,#7fe0c4);font:600 14px "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.sbacts button[aria-pressed=true]{background:light-dark(#0d6656,#7fe0c4);color:light-dark(#fff,#06281f)}
+.sbchips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-top:1px solid var(--line);scrollbar-width:thin}
+.sbchips button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.sbchips button:hover{border-color:light-dark(#0d6656,#7fe0c4)}
+.sbform{display:flex;gap:8px;padding:4px 14px 14px}
+.sbform input{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:16px "IBM Plex Sans",system-ui,sans-serif}
+.sbform input:focus{outline:3px solid var(--mint);outline-offset:1px}
+.sbform .btn{min-height:46px;padding:8px 20px;border:0;cursor:pointer;font:600 16px "IBM Plex Sans",system-ui,sans-serif}
+@media(max-width:600px){.sb{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}.sbpanel{width:100%;max-height:calc(100dvh - 96px)}.sblaunch{padding:4px}.sblaunch .sblbl{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <header class="hero band">
   <nav>
     <a class="logo" href="#top" id="top"><i>✓</i>Superbill Assist</a>
-    <div class="links" id="navlinks"><a class="l" href="#problem">Problem</a><a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy &amp; security</a><a class="l" href="#roi">Cost calculator</a><a class="l" href="#faq">FAQ</a></div>
+    <div class="links" id="navlinks"><a class="l" href="#for">What it's for</a><a class="l" href="#problem">Problem</a><a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy &amp; security</a><a class="l" href="#roi">Cost calculator</a><a class="l" href="#faq">FAQ</a></div>
     <a class="btn p" href="demo.html">Try the app</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button>
   </nav>
@@ -262,7 +320,7 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
       <p class="lede">Superbill Assist listens to the visit, drafts the note and codes, and flags the documentation gaps that get claims denied, while the provider can still answer in seconds.</p>
       <div class="ctas">
         <a class="btn p" href="demo.html">Open the live demo</a>
-        <a class="btn g" href="video.html">▶ Watch Bill's 100-second walkthrough</a>
+        <a class="btn g" href="video.html">▶ Watch SuperBill's 100-second walkthrough</a>
       </div>
       <div class="proof"><span>Urgent care and primary care</span><span>ICD-10-CM and CPT</span><span>Privacy and security by design</span><span>A certified coder signs off</span></div>
     </div>
@@ -306,6 +364,22 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
   </div>
 </div>
 
+<section class="band for" id="for">
+  <div class="in forgrid">
+    <div>
+      <p class="kick">WHAT IT'S FOR</p>
+      <h2>Getting clinic claims paid the first time.</h2>
+      <p class="lede">Superbill Assist is a coding assistant for urgent care and primary care clinics. It sits beside the visit, drafts the billing codes, and stops small documentation gaps from turning into denied claims.</p>
+      <button class="sbmeet" type="button" data-sb-ask="for"><span class="sbface" data-sb-face></span><span class="sbsay"><b>Hi, I'm SuperBill.</b><span>Click me and I'll walk you through it.</span></span></button>
+    </div>
+    <div class="forcards">
+      <div class="fc"><span class="ic">FOR</span><h3>Who it's for</h3><ul><li>Urgent care and primary care clinics</li><li>Providers, who answer one short question during the visit instead of a chase weeks later</li><li>Coders and billing teams, who get the evidence behind every code</li></ul></div>
+      <div class="fc"><span class="ic">DOES</span><h3>What it does</h3><ul><li>Drafts the ICD-10-CM and CPT codes and the E/M level, each linked to the sentence that supports it</li><li>Flags a missing side, length or specificity, and drafts a one-line query for the provider</li><li>Exports a clean superbill PDF, ready for the coder</li></ul></div>
+      <div class="fc no"><span class="ic">ISN'T</span><h3>What it isn't</h3><ul><li>Not a replacement for coders: a certified coder reviews and signs off on every claim</li><li>It doesn't send claims to payers</li><li>A prototype, shown with invented sample visits and no real patient data</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="problem">
   <div class="in">
     <h2>Small documentation gaps turn into denied claims.</h2>
@@ -339,13 +413,13 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 <section class="band watch" id="video">
   <div class="in wgrid">
     <div>
-      <h2>Meet Bill. He shows it working in 100 seconds.</h2>
-      <p class="lede">Bill is an AI presenter, labelled as one. He follows a real-looking visit from first word to ready claim, then covers privacy and security.</p>
+      <h2>Meet SuperBill. He shows it working in 100 seconds.</h2>
+      <p class="lede">SuperBill is an AI presenter, labelled as one. He follows a real-looking visit from first word to ready claim, then covers privacy and security.</p>
       <a class="btn p" href="video.html">▶ Play the walkthrough</a>
     </div>
-    <a class="player" href="video.html" aria-label="Play Bill's 100-second walkthrough">
+    <a class="player" href="video.html" aria-label="Play SuperBill's 100-second walkthrough">
       <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="eq" fill="#7fe0c4" opacity=".28"><rect x="140" y="150" width="10" height="60" rx="5"/><rect x="160" y="120" width="10" height="120" rx="5"/><rect x="180" y="140" width="10" height="80" rx="5"/><rect x="200" y="105" width="10" height="150" rx="5"/><rect x="220" y="135" width="10" height="90" rx="5"/><rect x="410" y="130" width="10" height="100" rx="5"/><rect x="430" y="110" width="10" height="140" rx="5"/><rect x="450" y="145" width="10" height="70" rx="5"/><rect x="470" y="120" width="10" height="120" rx="5"/><rect x="490" y="150" width="10" height="60" rx="5"/></g></svg>
-      <span class="bubble">Hi, I'm Bill!</span>
+      <span class="bubble">Hi, I'm SuperBill!</span>
       <span class="time">1:40</span>
       <span class="play"></span>
       <div class="chapters"><span>Problem</span><span>Listens</span><span>Flags</span><span>Fix</span><span>Privacy</span><span>Security</span></div>
@@ -467,13 +541,13 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
       <details><summary>Where does patient data go?</summary><p>In a pilot, only to HIPAA-compliant systems under a BAA. Audio is deleted after transcription, and visits are never used to train AI models.</p></details>
       <details><summary>Which specialties does it cover?</summary><p>The demo covers urgent care and primary care: wounds and repairs, sprains and X-rays, diabetes, back pain, sore throat and immunizations.</p></details>
       <details><summary>Does it connect to our EHR?</summary><p>Not yet. A pilot would start with a superbill PDF and copy-ready note, then an EHR integration once the workflow proves out.</p></details>
-      <details><summary>Who is Bill?</summary><p>Bill is the AI presenter who narrates the demo video. He's an illustrated character with a computer voice, not a real person.</p></details>
+      <details><summary>Who is SuperBill?</summary><p>SuperBill is the guide on this page and the AI presenter who narrates the demo video (where he goes by Bill). He's an illustrated character with scripted answers and a computer voice, not a real person, and nothing you type to him leaves the page.</p></details>
       <details><summary>How do I see it live?</summary><p>Open the live demo, pick a visit and answer the provider query, or ask the person who sent you this page for a walkthrough.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" id="builder" style="padding-top:0">
   <div class="in builder">
     <div class="yrs">5+</div>
     <div>
@@ -481,7 +555,7 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
       <p class="lede" style="margin-top:10px">Five-plus years fixing slow handoffs between teams, the same problem behind most denials. Designed this prototype and built it with AI tools. Open to remote roles in:</p>
       <div class="tags"><span>Revenue cycle</span><span>Denials management</span><span>Healthcare billing support</span><span>Customer success, health tech</span></div>
     </div>
-    <a class="btn d" href="video.html">Watch Bill's pitch</a>
+    <a class="btn d" href="video.html">Watch SuperBill's pitch</a>
   </div>
 </section>
 
@@ -489,15 +563,26 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
   <div class="in">
     <h2 style="max-width:18ch">See a claim get fixed in under a minute.</h2>
     <p class="lede">Open the demo, pick the hand laceration visit, and answer the provider query.</p>
-    <div class="ctas"><a class="btn p" href="demo.html">Open the live demo</a><a class="btn g" href="video.html">▶ Watch the video with Bill</a></div>
+    <div class="ctas"><a class="btn p" href="demo.html">Open the live demo</a><a class="btn g" href="video.html">▶ Watch the video with SuperBill</a></div>
     <footer>
       <span>Superbill Assist · prototype · sample data only</span>
-      <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#roi">Cost calculator</a><a href="#faq">FAQ</a>
+      <a href="#for">What it's for</a><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#roi">Cost calculator</a><a href="#faq">FAQ</a>
       <a href="#privacy">Privacy</a><a href="#security">Security</a>
       <span>For a walkthrough, reply to the person who shared this page.</span>
     </footer>
   </div>
 </section>
+
+<div class="sb" id="sb" hidden>
+  <div class="sbtip" id="sbtip" hidden><button type="button" class="sbx" id="sbtipx" aria-label="Dismiss">×</button><b>Hi, I'm SuperBill!</b>Ask me what Superbill Assist is for.</div>
+  <section class="sbpanel" id="sbpanel" role="dialog" aria-modal="false" aria-labelledby="sbtitle" hidden>
+    <div class="sbhead"><span class="sbface" data-sb-face></span><div><h2 id="sbtitle">SuperBill</h2><p>Your guide to Superbill Assist. Scripted answers from an illustrated character.</p></div><button type="button" class="sbx" id="sbclose" aria-label="Close SuperBill">×</button></div>
+    <div class="sblog" id="sblog" aria-live="polite"></div>
+    <div class="sbchips" id="sbchips" role="group" aria-label="Questions to ask SuperBill"></div>
+    <form class="sbform" id="sbform"><label for="sbq" class="vh">Ask SuperBill a question</label><input id="sbq" autocomplete="off" maxlength="140" placeholder="Ask about cost, privacy, codes…"><button type="submit" class="btn d">Ask</button></form>
+  </section>
+  <button class="sblaunch" id="sblaunch" type="button" aria-expanded="false" aria-controls="sbpanel"><span class="sbface" data-sb-face></span><span class="sblbl">Ask SuperBill</span></button>
+</div>
 
 <script>
 { // Phone and tablet menu: opens and closes the section links, closes on Escape or after choosing one
@@ -561,6 +646,210 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
     const stampObs = new IntersectionObserver(es => { if (es[0].isIntersecting){ gaps.classList.add('play'); stampObs.disconnect(); } }, {threshold: .4});
     stampObs.observe(gaps);
   }
+}
+</script>
+<script>
+{ // SuperBill, the site's guide: scripted answers (no AI service, nothing sent anywhere), a face that follows the pointer, and his narration clips from the video
+  const $ = id => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const APP = 'demo.html', VIDEO = 'video.html';
+  const FACE = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><clipPath id="sbclip_N"><circle cx="100" cy="100" r="100"/></clipPath></defs>'
+    + '<circle cx="100" cy="100" r="100" fill="#dcefe9"/><g clip-path="url(#sbclip_N)">'
+    + '<path d="M24 206 L46 150 Q100 126 154 150 L176 206Z" fill="#7fe0c4"/>'
+    + '<path d="M14 212 A86 62 0 0 1 186 212 V240 H14Z" fill="#0d6656"/><path d="M80 152 L100 190 L120 152Z" fill="#fff"/>'
+    + '<circle cx="139" cy="181" r="11" fill="#7fe0c4"/><path d="M133.5 181 l4 4.2 l7.5 -8.4" fill="none" stroke="#06281f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<g class="sbhd"><rect x="86" y="124" width="28" height="30" fill="#b97c5a"/><ellipse cx="100" cy="88" rx="46" ry="52" fill="#2b211c"/>'
+    + '<ellipse cx="100" cy="96" rx="37" ry="45" fill="#c98e6b"/><ellipse cx="94" cy="58" rx="40" ry="18" fill="#2b211c" transform="rotate(-14 94 58)"/>'
+    + '<g class="sbbrow" stroke="#2b211c" stroke-width="3.2" stroke-linecap="round"><path d="M92 80 L78 78"/><path d="M108 80 L122 78"/></g>'
+    + '<g class="sbeyes" fill="#1b1411"><ellipse cx="85" cy="91" rx="4.2" ry="4.8"/><ellipse cx="115" cy="91" rx="4.2" ry="4.8"/></g>'
+    + '<path d="M100 96 L97 107 L102 108" fill="none" stroke="#a86e4e" stroke-width="2.4" stroke-linejoin="round"/>'
+    + '<path class="sbsmile" d="M107.1 119.1 A10 10 0 0 1 92.9 119.1" fill="none" stroke="#6b2a22" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<ellipse class="sbmouth" cx="100" cy="119" rx="9" ry="1.5" fill="#6b2a22" opacity="0"/></g></g>'
+    + '<circle cx="100" cy="100" r="98" fill="none" stroke="#0d6656" stroke-width="4"/></svg>';
+  const faces = [...document.querySelectorAll('[data-sb-face]')];
+  faces.forEach((f, i) => { f.innerHTML = FACE.replace(/_N/g, '_' + i); });
+  const sbEl = $('sb'), panel = $('sbpanel'), launch = $('sblaunch'), log = $('sblog'), chips = $('sbchips'), input = $('sbq'), tip = $('sbtip');
+
+  // Eyes follow the pointer, and he blinks now and then
+  let px = 0, py = 0, raf = 0;
+  function look(){
+    raf = 0;
+    faces.forEach(f => {
+      const r = f.getBoundingClientRect(); if (!r.width) return;
+      const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .45), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+      f.querySelector('.sbeyes').setAttribute('transform', `translate(${(dx / d * 3.4 * k).toFixed(2)} ${(dy / d * 2.8 * k).toFixed(2)})`);
+      f.querySelector('.sbbrow').setAttribute('transform', `translate(0 ${(dy < 0 ? -1.5 * k : 0).toFixed(2)})`);
+    });
+  }
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, {passive:true});
+  if (!reduce) setInterval(() => {
+    const eyes = document.querySelectorAll('.sbeyes ellipse');
+    eyes.forEach(e => e.setAttribute('ry', '.8'));
+    setTimeout(() => eyes.forEach(e => e.setAttribute('ry', '4.8')), 130);
+  }, 3900);
+
+  // Mouth: open by an amount from 0 to 1
+  function mouth(o){
+    faces.forEach(f => {
+      const m = f.querySelector('.sbmouth'), open = o > .06;
+      f.querySelector('.sbsmile').setAttribute('opacity', open ? 0 : 1);
+      m.setAttribute('opacity', open ? 1 : 0); m.setAttribute('rx', (9 + 3 * o).toFixed(2)); m.setAttribute('ry', (1.5 + 8 * o).toFixed(2));
+    });
+  }
+  const talking = on => document.body.classList.toggle('talking', on && !reduce);
+
+  // His voice: the narration clips from the demo video, lip-synced to their loudness
+  let ac = null, voice = null, voiceBtn = null;
+  function stopVoice(){
+    if (voice){ try { voice.stop(); } catch (e) {} voice = null; }
+    if (voiceBtn){ voiceBtn.setAttribute('aria-pressed', 'false'); voiceBtn.textContent = voiceBtn.dataset.label; voiceBtn = null; }
+    mouth(0); talking(false);
+  }
+  async function speak(n, btn){
+    if (voiceBtn === btn){ stopVoice(); return; }
+    stopVoice(); finishTyping();
+    voiceBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.textContent = '■ Stop';
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      await ac.resume();
+      const res = await fetch('video-assets/vo' + n + '.wav'); if (!res.ok) throw new Error();
+      const buf = await ac.decodeAudioData(await res.arrayBuffer());
+      if (voiceBtn !== btn) return;
+      const src = ac.createBufferSource(), an = ac.createAnalyser(), data = new Uint8Array(512);
+      an.fftSize = 512; src.buffer = buf; src.connect(an); an.connect(ac.destination);
+      voice = src; talking(true);
+      const tick = () => {
+        if (voice !== src) return;
+        an.getByteTimeDomainData(data); let s = 0; for (const v of data){ const x = (v - 128) / 128; s += x * x; }
+        mouth(Math.min(1, Math.sqrt(s / data.length) * 6)); requestAnimationFrame(tick);
+      };
+      src.onended = () => { if (voice === src){ voice = null; stopVoice(); } };
+      src.start(); tick();
+    } catch (e) {
+      stopVoice(); btn.textContent = 'Voice not available here'; btn.disabled = true;
+    }
+  }
+
+  // What he knows. Each answer can link to the part of the page that shows it, and some have his recorded line.
+  const money = () => $('r_m') ? $('r_m').textContent : '';
+  const TOPICS = [
+    {id:'for', q:"What is it for?", k:/what.*(for|do|does)|purpose|why|about|explain|point/i,
+     a:() => "Superbill Assist is for urgent care and primary care clinics. It listens to the visit, drafts the note and the billing codes, and catches the small documentation gaps that get claims denied, like a missing side or a cut with no length, while the provider can still answer in seconds.",
+     go:['#for', "What it's for"], vo:2, cap:"Hi, I'm Bill, your AI presenter. Meet Superbill Assist. A prototype that catches documentation gaps, live, during the visit."},
+    {id:'gap', q:"Show me a gap", k:/gap|example|denial|denied|missing|show|laceration|length/i,
+     a:() => "Here's one from the top of this page. The doctor repaired a cut on the hand but never said how long it was. Repair codes are paid by length, so the code stays incomplete and I draft a query: \"Please add the total length repaired, in centimeters.\" The doctor says 2.0 cm, the code becomes 12001, and the claim is ready.",
+     go:['#screen', 'Watch it happen'], vo:6, cap:"Then it catches the gap. No laceration length means no payment. So it drafts the question for the provider."},
+    {id:'who', q:"Who uses it?", k:/who|clinic|coder|provider|doctor|team|user|staff/i,
+     a:() => "Three groups. Providers answer one short question during the visit instead of a query weeks later. Coders get the transcript line behind every code. Billing teams send cleaner claims and chase fewer denials. A certified coder still signs off on every claim.",
+     go:['#for', 'See who it helps']},
+    {id:'cost', q:"What could it save us?", k:/cost|save|saving|money|roi|\$|price|worth|calculat/i,
+     a:() => { const v = id => $(id) ? $(id).value : '?'; return `With the calculator's settings right now (${v('pr')} providers, ${v('vi')} visits a day, a ${v('dn')}% denial rate), documentation denials cost about ${money()} a month in rework, or ${$('r_y') ? $('r_y').textContent : ''} a year. Move the sliders to match your clinic, then ask me again.`; },
+     go:['#roi', 'Open the calculator']},
+    {id:'privacy', q:"Is patient data private?", k:/privacy|private|patient data|hipaa|consent|record|audio|phi/i,
+     a:() => "Privacy comes first. Patients agree before anything is recorded, and the provider can pause listening. Audio is deleted once it's transcribed. Real patient data only goes on HIPAA-eligible systems under a signed Business Associate Agreement, and visits are never used to train AI. This demo uses invented visits only.",
+     go:['#privacy', 'Read the privacy plan'], vo:9, cap:"And patient privacy comes first. Patients consent before recording. Audio is deleted after transcription. And patient data stays on HIPAA-compliant systems."},
+    {id:'security', q:"How secure is it?", k:/secur|encrypt|hack|login|password|2fa|two.factor|audit|safe/i,
+     a:() => "Built in today: a strict content security policy, HTTPS only, notes never written to logs, rate limits, and accounts with hashed passwords, lockout and an audit log. Before the first real patient: two-factor sign-in, encryption at rest, signed agreements with every clinic and an outside penetration test.",
+     go:['#security', 'See the security list'], vo:10, cap:"And it's built for HIPAA-grade security. Data is encrypted in transit and at rest. Sign-in uses two-factor authentication. Every access is logged. And every clinic gets a signed business associate agreement."},
+    {id:'try', q:"Can I try it?", k:/\btry|demo|\bapp\b|use it|start|\btest/i,
+     a:() => "Yes. Open the live demo, pick the hand laceration visit, and press the provider's answer. The code fills in and the visit turns ready for the coder. You can download the superbill as a PDF too.",
+     go:[APP, 'Open the live demo']},
+    {id:'video', q:"Play the walkthrough", k:/video|watch|walkthrough|presentation|pitch/i,
+     a:() => "I narrate a 100-second walkthrough: one visit, from the first word to a ready claim, then privacy and security.",
+     go:[VIDEO, '▶ Play the walkthrough']},
+    {id:'builder', q:"Who built it?", k:/built|made|create|author|hire|job|role|contact/i,
+     a:() => "A customer support and operations professional, who has spent years fixing the slow handoffs behind most denials. They're open to remote roles in revenue cycle and denials management.",
+     go:['#builder', 'About the builder'], vo:11, cap:"Built by a support and operations pro, with five plus years fixing the slow handoffs behind most denials."},
+    {id:'you', q:"Are you a real person?", k:/are you|who is superbill|your name|human|real person|chatbot|robot/i,
+     a:() => "No. I'm SuperBill, an illustrated character with scripted answers. I'm not a live AI and I don't send anything you type anywhere: I just match it to a topic. My voice is the computer voice from the demo video, where I go by Bill."}
+  ];
+  const byId = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const MATCH = ['you', 'cost', 'privacy', 'security', 'gap', 'try', 'video', 'builder', 'who', 'for'].map(id => byId[id]);   // most specific first
+
+  // The chat log, with his answers typed out as he talks
+  let typing = null;
+  function finishTyping(){ if (typing){ clearTimeout(typing.timer); typing.el.textContent = typing.text; typing.done(); typing = null; } }
+  function typeOut(el, text, done){
+    finishTyping();
+    if (reduce){ el.textContent = text; done(); return; }
+    let i = 0; talking(true);
+    typing = {el, text, done: () => { mouth(0); talking(false); done(); }, timer: 0};
+    const step = () => {
+      i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i);
+      mouth(/[aeiouy]/i.test(text[i - 1] || '') ? .55 : .12); log.scrollTop = log.scrollHeight;
+      if (i < text.length) typing.timer = setTimeout(step, 26);
+      else { const t = typing; typing = null; t.done(); }
+    };
+    step();
+  }
+  function add(cls, text){ const m = document.createElement('div'); m.className = 'sbm ' + cls; m.textContent = text; log.append(m); log.scrollTop = log.scrollHeight; return m; }
+  function answer(t){
+    const m = add('b', ''), body = document.createElement('span'); m.append(body);
+    typeOut(body, t.a(), () => {
+      const acts = document.createElement('div'); acts.className = 'sbacts';
+      if (t.vo){
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.label = '▶ Hear SuperBill'; b.textContent = b.dataset.label; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          speak(t.vo, b);
+          if (!m.querySelector('.cap')){ const c = document.createElement('span'); c.className = 'cap'; c.textContent = 'Recorded line: "' + t.cap + '"'; body.after(c); }
+        });
+        acts.append(b);
+      }
+      if (t.go){
+        const a = document.createElement('a'); a.href = t.go[0]; a.textContent = t.go[1] + (t.go[0][0] === '#' ? ' ↓' : ' ↗');
+        if (t.go[0][0] === '#') a.addEventListener('click', () => { if (window.innerWidth <= 600) close(); });
+        acts.append(a);
+      }
+      if (acts.children.length){ m.append(acts); log.scrollTop = log.scrollHeight; }
+    });
+  }
+  function ask(id, typed){
+    const t = byId[id];
+    add('u', typed || t.q);
+    answer(t);
+  }
+  TOPICS.forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t.q;
+    b.addEventListener('click', () => ask(t.id)); chips.append(b);
+  });
+  $('sbform').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim(); if (!text) return;
+    input.value = '';
+    const t = MATCH.find(t => t.k.test(text));
+    if (t) ask(t.id, text);
+    else { add('u', text); const m = add('b', ''); typeOut(m, "I don't have an answer for that one yet. I know about what it's for, the gaps it catches, cost, privacy, security and the demo. Try one of the questions below.", () => {}); }
+  });
+
+  // Open and close
+  let greeted = false;
+  function open(first){
+    tip.hidden = true;
+    panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); launch.setAttribute('aria-label', 'Close SuperBill');
+    if (!greeted){
+      greeted = true;
+      if (first) ask(first);
+      else answer({a:() => "Hi, I'm SuperBill! I can tell you what Superbill Assist is for, show you a claim getting fixed, or work out what denials cost your clinic. Pick a question below or type your own.", vo:2, cap:byId.for.cap});
+    } else if (first) ask(first);
+    if (window.matchMedia('(pointer: fine)').matches) input.focus({preventScroll:true});
+  }
+  function close(){
+    finishTyping(); stopVoice();
+    panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.removeAttribute('aria-label');
+  }
+  launch.addEventListener('click', () => panel.hidden ? open() : close());
+  $('sbclose').addEventListener('click', () => { close(); launch.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden){ close(); launch.focus(); } });
+  document.querySelectorAll('[data-sb-ask]').forEach(b => b.addEventListener('click', () => open(b.dataset.sbAsk)));
+
+  // A one-time hello beside the button, a few seconds after the page loads
+  let seen = false; try { seen = sessionStorage.getItem('sb-tip') === '1'; } catch (e) {}
+  if (!seen) setTimeout(() => {
+    if (!panel.hidden || greeted) return;
+    tip.hidden = false; try { sessionStorage.setItem('sb-tip', '1'); } catch (e) {}
+  }, 4500);
+  tip.addEventListener('click', e => { if (e.target.id === 'sbtipx'){ tip.hidden = true; return; } open('for'); });
+  sbEl.hidden = false;   // shown only once it works
 }
 </script>
 
