@@ -18,6 +18,12 @@ a healthcare privacy attorney.
 | JSON-only API, 64 KB body limit, 20,000-character note limit, validated input | `app.py` |
 | `no-store` caching on API responses, `nosniff`, `no-referrer`, frame blocking, restricted browser permissions | `app.py` `security_headers()` |
 | Notes analyzed in memory only: never stored or written to logs | `app.py`, `serve.py` |
+| Accounts: scrypt password hashes, 12-character minimum, common and personal passwords refused | `superbill/accounts.py` |
+| Lockout for 15 minutes after 5 wrong passwords; sign-in and register rate limits; no hint whether an email exists | `superbill/accounts.py`, `app.py` |
+| Server-side sessions (token hashes only), ended on sign-out, after 15 idle minutes (automatic logoff) and after 12 hours | `superbill/accounts.py` |
+| `HttpOnly`, `SameSite=Lax` cookies; `Secure` and `__Host-` under HTTPS; anti-forgery token on every form and API call | `app.py` |
+| Append-only audit log of account events, enforced by the database; each user sees their own activity | `superbill/db.py` |
+| Workbench and API need a signed-in user | `app.py` |
 | Production server (Waitress) that ignores proxy headers it doesn't trust | `serve.py` |
 | Dependency scan with `pip-audit`: no known vulnerabilities as of 2 December 2026 | `requirements.txt` |
 | Automated tests for each protection above | `tests/` |
@@ -25,7 +31,10 @@ a healthcare privacy attorney.
 ## 2. Before anyone else can use it
 
 - [ ] Host on a platform that provides HTTPS (TLS 1.2 or higher), and set `SUPERBILL_FORCE_HTTPS=1` and `SUPERBILL_PROXY_COUNT`.
-- [ ] Add sign-in with multi-factor authentication, roles (provider, coder, admin), and automatic logout after 15 minutes idle.
+- [x] Sign-in, roles stored per user, and automatic logout after 15 minutes idle.
+- [ ] Add multi-factor authentication, password reset by email, and an admin page to manage users and roles.
+- [ ] Set `SUPERBILL_SECRET_KEY` from the host's secret store, and `SUPERBILL_ALLOW_REGISTRATION=0` once accounts exist.
+- [ ] Move the database to managed PostgreSQL with encryption at rest and automatic backups (SQLite suits one server).
 - [ ] Check the site with [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory) and securityheaders.com.
 - [ ] Turn on automatic dependency updates, and run `pip-audit` in CI on every change.
 - [ ] Keep secrets (API keys, database passwords) in the host's secret store, never in code.
@@ -57,6 +66,7 @@ for parts of the Privacy Rule and the Breach Notification Rule.
 - [ ] **Encrypt** data in transit (TLS) and at rest (database, files, backups), with keys in a key
       management service. Encrypted data that is lost or stolen usually doesn't count as a reportable breach.
 - [ ] Keep an **audit log** of who viewed, changed, exported or deleted PHI. Make it tamper-evident, and review it.
+      Account events are logged already; PHI access isn't yet, because no PHI is stored.
 - [ ] Never put PHI in logs, URLs, error trackers, analytics or email subject lines.
 - [ ] Keep production apart from development, and use only invented or de-identified data outside production.
 - [ ] Delete audio once it's transcribed, as the website promises. Test that the deletion really happens.

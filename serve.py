@@ -6,6 +6,10 @@ Environment settings:
   SUPERBILL_FORCE_HTTPS=1  redirect HTTP to HTTPS and send HSTS (turn on in production)
   SUPERBILL_PROXY_COUNT=1  number of trusted proxies in front, so client IPs and HTTPS are seen correctly
   SUPERBILL_API_LIMIT      API requests per client per minute (default 60)
+  SUPERBILL_AUTH_LIMIT     sign-in and register attempts per client per minute (default 10)
+  SUPERBILL_SECRET_KEY     long random value that signs session cookies (required in production)
+  SUPERBILL_DB             database file (default instance/superbill.db)
+  SUPERBILL_ALLOW_REGISTRATION=0  close self-registration once your team's accounts exist
 """
 import logging
 import os

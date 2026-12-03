@@ -12,7 +12,8 @@ length, a vague word like "uncontrolled") while the provider can still answer in
 Prototype on invented sample visits, with no real patient data. Suggestions only: a certified coder
 reviews every claim. Don't enter real patient information.
 
-This repo has the coding engine in Python, a Flask app with a JSON API, and the static website.
+This repo has the coding engine in Python, a Flask app with accounts, a SQLite database and a JSON API,
+and the static website.
 
 ## Run it
 
@@ -21,7 +22,11 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 for the website, or http://127.0.0.1:5000/app for the workbench.
+Then open http://127.0.0.1:5000 for the website. The workbench at http://127.0.0.1:5000/app needs an
+account: choose **Sign in**, then **Create an account**. The first account becomes the admin.
+
+The database is created on first run at `instance/superbill.db` (set `SUPERBILL_DB` to move it). Git
+ignores the `instance/` folder.
 
 For production, use the Waitress server behind HTTPS instead of `app.py`:
 
@@ -29,7 +34,9 @@ For production, use the Waitress server behind HTTPS instead of `app.py`:
 $env:SUPERBILL_FORCE_HTTPS = "1"; $env:SUPERBILL_PROXY_COUNT = "1"; python serve.py
 ```
 
-Settings are listed at the top of `serve.py`. Security protections and the HIPAA checklist are in
+In production, also set `SUPERBILL_SECRET_KEY` to a long random value from your host's secret store,
+and `SUPERBILL_ALLOW_REGISTRATION=0` once your team's accounts exist. Settings are listed at the top
+of `serve.py`. Security protections and the HIPAA checklist are in
 [SECURITY.md](SECURITY.md).
 
 ## Test it
@@ -62,8 +69,10 @@ inline script and style.
 | Path | What it does |
 | --- | --- |
 | `superbill/engine.py` | ICD-10-CM and CPT rules, E/M level by 2021 MDM or total time, documentation alerts and provider queries |
+| `superbill/db.py` | SQLite database: users, sign-in sessions, append-only audit log, schema migrations |
+| `superbill/accounts.py` | Registration, password rules and hashing, sign-in with lockout, session timeouts |
 | `superbill/data/sample_visits.json` | Five invented visits: sore throat, ankle injury, hand laceration, diabetes, back pain |
-| `app.py` | Flask app: website at `/`, workbench at `/app`, video at `/video`, API under `/api/` |
+| `app.py` | Flask app: website at `/`, `/register`, `/login`, `/account`, workbench at `/app`, video at `/video`, API under `/api/` |
 | `serve.py` | Production server (Waitress) |
 | `web/` | Source for the website, workbench, video, browser engine and fonts |
 | `docs/` | The built static site for GitHub Pages |
@@ -72,6 +81,9 @@ inline script and style.
 Fonts are IBM Plex and Instrument Sans, under the SIL Open Font License (see `web/static/fonts/`).
 
 ### API
+
+The API needs a signed-in session, and every POST needs the page's anti-forgery token in an
+`X-CSRF-Token` header (the workbench sends it for you). Without them it returns 401 or 403.
 
 | Method | Path | Body | Returns |
 | --- | --- | --- | --- |
@@ -88,11 +100,19 @@ r.em, [c.code for c in r.codes], r.ready_for_coder
 
 ## Privacy and security in this code
 
+- Accounts: passwords hashed with scrypt, at least 12 characters with common and personal passwords
+  refused, lockout for 15 minutes after 5 wrong tries, and the same error for a wrong email or password.
+- Sessions live in the database (only a hash of each token is stored), so signing out really ends them.
+  Sign-out after 15 idle minutes and after 12 hours at most. Cookies are `HttpOnly`, `SameSite=Lax`, and
+  `Secure` with a `__Host-` name under HTTPS. Every form and API call is checked for an anti-forgery token.
+- An append-only audit log records account creation, sign-ins, failures, lockouts, timeouts and
+  sign-outs. Each person can see their own recent activity on the account page.
+- The database stores accounts and the audit log only. Visit notes are never saved.
 - Notes are analyzed in memory. Nothing is stored or written to logs.
 - A Content Security Policy with a new nonce on every request, HTTPS enforcement with HSTS, API rate limiting,
   self-hosted fonts, and `no-store`, `nosniff`, `no-referrer` and frame-blocking headers.
 - Input is JSON-only, size-limited and validated.
-- A real pilot needs much more (sign-in, encryption at rest, audit logs, BAAs). See [SECURITY.md](SECURITY.md).
+- A real pilot needs much more (two-factor sign-in, encryption at rest, auditing of PHI access, BAAs). See [SECURITY.md](SECURITY.md).
 
 ## Which language is best for this?
 

@@ -68,7 +68,14 @@ mark{background:#ffe27a;border-radius:3px;padding:0 2px}
   let visits = [], current = null, timer = null, last = null;
   // On the static site (GitHub Pages) the engine runs in this browser; with the Flask app it's the server API.
   const local = window.superbillLocalApi;
-  async function post(url, body){ const r = local ? await local(url, body) : await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); return r; }
+  // Signed-in server version: every change request carries the anti-forgery token, and an ended session goes back to sign-in.
+  const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
+  async function post(url, body){
+    const r = local ? await local(url, body) : await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', 'X-CSRF-Token':csrf}, body:JSON.stringify(body)});
+    if (r.status === 401){ location.href = '/login?next=/app'; throw new Error('Your session ended. Sign in again.'); }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+    return r;
+  }
   function render(a){
     last = a;
     $('em').textContent = a.em; $('basis').textContent = a.basis;

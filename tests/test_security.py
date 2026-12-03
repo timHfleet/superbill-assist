@@ -8,13 +8,6 @@ from superbill.ratelimit import RateLimiter
 
 
 @pytest.fixture()
-def client():
-    app_module.app.config.update(TESTING=True)
-    app_module.limiter.reset()
-    return app_module.app.test_client()
-
-
-@pytest.fixture()
 def https_app(monkeypatch):
     """The app as it runs in production: HTTPS enforced, behind one proxy."""
     monkeypatch.setenv("SUPERBILL_FORCE_HTTPS", "1")
@@ -87,10 +80,12 @@ def test_oversized_body_is_rejected(client):
 
 
 def test_https_redirect_and_hsts(https_app):
-    r = https_app.get("/app")
+    r = https_app.get("/login")
     assert r.status_code == 308 and r.headers["Location"].startswith("https://")
-    secure = https_app.get("/app", headers={"X-Forwarded-Proto": "https"})
+    secure = https_app.get("/login", headers={"X-Forwarded-Proto": "https"})
     assert secure.status_code == 200
+    cookie = secure.headers["Set-Cookie"]                       # session cookie: HTTPS only, hidden from scripts
+    assert cookie.startswith("__Host-superbill=") and "Secure" in cookie and "HttpOnly" in cookie and "SameSite=Lax" in cookie
     assert "max-age=31536000" in secure.headers["Strict-Transport-Security"]
     assert "upgrade-insecure-requests" in secure.headers["Content-Security-Policy"]
 

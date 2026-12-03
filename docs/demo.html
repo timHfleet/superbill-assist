@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vLfGkouD7Wiy3CkurDI5nAwW3dOfaX/CDENc/skgxqs='; style-src 'self' 'sha256-rWiifZRmpPiuLoo1WHmgkR+94NjDtAfv4S0N/BOdZ8Y='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NGPEOSNBkfRQUOrkEyI5j/dSAWukeGPaO3vmveWXKTs='; style-src 'self' 'sha256-rWiifZRmpPiuLoo1WHmgkR+94NjDtAfv4S0N/BOdZ8Y='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Superbill Assist · Coding demo</title>
 <link rel="stylesheet" href="static/fonts.css">
@@ -79,7 +79,14 @@ mark{background:#ffe27a;border-radius:3px;padding:0 2px}
   let visits = [], current = null, timer = null, last = null;
   // On the static site (GitHub Pages) the engine runs in this browser; with the Flask app it's the server API.
   const local = window.superbillLocalApi;
-  async function post(url, body){ const r = local ? await local(url, body) : await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); return r; }
+  // Signed-in server version: every change request carries the anti-forgery token, and an ended session goes back to sign-in.
+  const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
+  async function post(url, body){
+    const r = local ? await local(url, body) : await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', 'X-CSRF-Token':csrf}, body:JSON.stringify(body)});
+    if (r.status === 401){ location.href = '/login?next=/app'; throw new Error('Your session ended. Sign in again.'); }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+    return r;
+  }
   function render(a){
     last = a;
     $('em').textContent = a.em; $('basis').textContent = a.basis;

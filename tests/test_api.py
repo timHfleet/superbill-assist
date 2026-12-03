@@ -1,13 +1,4 @@
-import pytest
-
-from app import app, limiter
-
-
-@pytest.fixture()
-def client():
-    app.config.update(TESTING=True)
-    limiter.reset()
-    return app.test_client()
+"""The JSON API and pages, used by a signed-in client (see conftest.py)."""
 
 
 def test_pages(client):
